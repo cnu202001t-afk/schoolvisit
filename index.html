@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>햇살초등학교 | 안전한 학교 방문 안내</title>
-    <!-- Noto Sans KR Google Font -->
+    <title id="pageTitle">월곡중학교 | 안전한 학교 방문 안내</title>
+    <!-- Noto Sans KR & Multilingual Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -53,38 +53,49 @@
 </head>
 <body class="bg-surface text-slate-800 font-sans antialiased selection:bg-primary/20 selection:text-primary">
 
-    <!-- 1. 상단 네비게이션 바 -->
+    <!-- 1. 상단 네비게이션 바 + 다국어 스위처 -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16 md:h-20">
+            <div class="flex justify-between items-center h-16 md:h-20 gap-2">
                 <!-- 로고 & 타이틀 -->
-                <a href="#" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-sm group-hover:bg-primary-dark transition-colors">
-                        <!-- 방패/학교 아이콘 SVG -->
+                <a href="#" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-sm group-hover:bg-primary-dark transition-colors flex-shrink-0">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                         </svg>
                     </div>
-                    <div class="flex flex-col">
-                        <span class="text-base sm:text-lg font-bold text-slate-900 leading-tight">햇살초등학교</span>
-                        <span class="text-xs font-medium text-accent">안전한 학교 방문 안내</span>
+                    <div class="flex flex-col truncate">
+                        <span id="brandSchoolName" class="text-sm sm:text-lg font-bold text-slate-900 leading-tight truncate">월곡중학교</span>
+                        <span id="brandSubTitle" class="text-[11px] sm:text-xs font-medium text-accent truncate">안전한 학교 방문 안내</span>
                     </div>
                 </a>
 
                 <!-- 데스크톱 메뉴 -->
-                <nav class="hidden md:flex items-center gap-8">
-                    <a href="#policy" class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">정책 안내</a>
-                    <a href="#steps" class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">방문 절차</a>
-                    <a href="#reservation" class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">사전 예약</a>
-                    <a href="#faq" class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">협조사항·FAQ</a>
+                <nav class="hidden lg:flex items-center gap-6">
+                    <a href="#policy" data-i18n="navPolicy" class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">정책 안내</a>
+                    <a href="#steps" data-i18n="navSteps" class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">방문 절차</a>
+                    <a href="#portal" data-i18n="navPortal" class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">예약·조회·승인</a>
+                    <a href="#faq" data-i18n="navFaq" class="text-sm font-medium text-slate-600 hover:text-primary transition-colors">협조사항·FAQ</a>
                 </nav>
 
-                <!-- 우측 강조 버튼 & 모바일 메뉴 토글 -->
-                <div class="flex items-center gap-3">
-                    <a href="#reservation" class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white bg-primary hover:bg-primary-dark rounded-xl shadow-sm transition-all">
-                        사전 방문 예약
-                    </a>
-                    <button id="mobileMenuBtn" type="button" aria-label="메뉴 열기" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                <!-- 우측 언어 스위처 & 모바일 메뉴 토글 -->
+                <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+                    <!-- 3번 드롭다운: 언어 선택기 (한국어 기본 + 러시아어, 베트남어, 스리랑카어, 태국어, 일본어, 영어) -->
+                    <div class="relative">
+                        <label for="languageSelect" class="sr-only">언어 선택</label>
+                        <select id="languageSelect" aria-label="언어 선택"
+                            class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all cursor-pointer">
+                            <option value="ko" selected>한국어 (KO)</option>
+                            <option value="ru">러시아어 (Русский)</option>
+                            <option value="vi">베트남어 (Tiếng Việt)</option>
+                            <option value="si">스리랑카어 (සිංහල)</option>
+                            <option value="th">태국어 (ไทย)</option>
+                            <option value="ja">일본어 (日本語)</option>
+                            <option value="en">영어 (English)</option>
+                        </select>
+                    </div>
+
+                    <button id="mobileMenuBtn" type="button" aria-label="메뉴 열기" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
@@ -94,694 +105,1752 @@
         </div>
 
         <!-- 모바일 드롭다운 메뉴 -->
-        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
-            <a href="#policy" class="mobile-link block px-3 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-primary-light hover:text-primary">정책 안내</a>
-            <a href="#steps" class="mobile-link block px-3 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-primary-light hover:text-primary">방문 절차</a>
-            <a href="#reservation" class="mobile-link block px-3 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-primary-light hover:text-primary">사전 예약</a>
-            <a href="#faq" class="mobile-link block px-3 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-primary-light hover:text-primary">협조사항·FAQ</a>
-            <div class="pt-2">
-                <a href="#reservation" class="mobile-link block w-full text-center px-4 py-3 text-base font-semibold text-white bg-primary rounded-xl">
-                    온라인 사전 방문 예약
-                </a>
-            </div>
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#policy" data-i18n="navPolicy" class="mobile-link block px-3 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-primary-light hover:text-primary">정책 안내</a>
+            <a href="#steps" data-i18n="navSteps" class="mobile-link block px-3 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-primary-light hover:text-primary">방문 절차</a>
+            <a href="#portal" data-i18n="navPortal" class="mobile-link block px-3 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-primary-light hover:text-primary">예약·조회·승인</a>
+            <a href="#faq" data-i18n="navFaq" class="mobile-link block px-3 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-primary-light hover:text-primary">협조사항·FAQ</a>
         </div>
     </header>
 
     <main>
         <!-- 2. 히어로 섹션 -->
-        <section class="relative overflow-hidden bg-gradient-to-b from-primary-light/80 via-white to-surface pt-14 pb-20 sm:pt-20 sm:pb-28">
+        <section class="relative overflow-hidden bg-gradient-to-b from-primary-light/80 via-white to-surface pt-12 pb-16 sm:pt-18 sm:pb-24">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-                <!-- 개정 지침 배지 -->
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-light border border-accent/20 text-accent text-xs sm:text-sm font-semibold mb-6 shadow-sm">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-light border border-accent/20 text-accent text-xs sm:text-sm font-semibold mb-5 shadow-sm">
                     <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-                    2026년 12월 개정 · 학교 출입 관리 지침 반영
+                    <span data-i18n="heroBadge">2026년 12월 개정 · 학교 출입 관리 지침 반영</span>
                 </div>
 
-                <!-- 헤드라인 -->
-                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-snug sm:leading-tight mb-6">
-                    우리 아이의 안전한 배움터,<br class="hidden sm:inline">
+                <h1 id="heroTitle" class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-snug sm:leading-tight mb-5">
+                    월곡중학교 안전한 방문,<br class="hidden sm:inline">
                     <span class="text-primary">사전 예약</span>으로 함께 지켜주세요.
                 </h1>
 
-                <!-- 서브 텍스트 -->
-                <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed mb-10">
-                    외부인 학교 출입 통제 및 사전예약제 의무화 지침에 따라, 모든 학부모님과 방문객은 아래 안내된 표준 절차에 따라 출입해 주시기 바랍니다.
+                <p data-i18n="heroDesc" class="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
+                    외부인 학교 출입 통제 및 사전예약제 의무화 지침에 따라, 학부모님과 방문객은 사전 예약 후 정문 지킴이실을 거쳐 출입해 주시기 바랍니다.
                 </p>
 
-                <!-- CTA 버튼 2개 -->
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <a href="#reservation" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-semibold text-white bg-primary hover:bg-primary-dark rounded-2xl shadow-md hover:shadow-lg transition-all">
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                    <a href="#portal" data-jump-tab="reserve" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base font-semibold text-white bg-primary hover:bg-primary-dark rounded-2xl shadow-md hover:shadow-lg transition-all">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                         </svg>
-                        온라인 사전 방문 예약하기
+                        <span data-i18n="ctaReserve">사전 방문 예약하기</span>
                     </a>
-                    <a href="#steps" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-2xl shadow-sm transition-all">
+                    <a href="#portal" data-jump-tab="lookup" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-2xl shadow-sm transition-all">
                         <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
-                        5단계 방문 절차 보기
+                        <span data-i18n="ctaLookup">예약 조회 및 취소</span>
                     </a>
                 </div>
             </div>
         </section>
 
-        <!-- 3. 2026년 12월 주요 변경 사항 (4개 카드 그리드) -->
-        <section id="policy" class="py-16 sm:py-24 bg-white border-y border-slate-100">
+        <!-- 3. 2026년 12월 주요 변경 사항 -->
+        <section id="policy" class="py-14 sm:py-20 bg-white border-y border-slate-100">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
                     <span class="text-sm font-bold text-accent tracking-wide uppercase">Policy Update</span>
-                    <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900">2026년 12월 주요 변경 사항</h2>
-                    <p class="mt-3 text-slate-600 text-sm sm:text-base">학생 안전을 최우선으로 확보하기 위해 기존 '권고' 수준이었던 출입 절차가 전면 강화되었습니다.</p>
+                    <h2 data-i18n="policyTitle" class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900">2026년 12월 주요 변경 사항</h2>
+                    <p data-i18n="policyDesc" class="mt-3 text-slate-600 text-sm sm:text-base">학부모님과 방문객의 안전한 교내 출입을 위해 방문 절차가 정비되었습니다.</p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- 카드 1 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="bg-surface rounded-2xl p-6 border border-slate-200/80 hover:border-primary/30 hover:shadow-md transition-all">
-                        <div class="w-12 h-12 rounded-xl bg-primary-light text-primary flex items-center justify-center mb-5">
+                        <div class="w-12 h-12 rounded-xl bg-primary-light text-primary flex items-center justify-center mb-4">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">사전 예약 의무화</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            학부모님을 포함한 모든 외부인은 방문 전 사전 예약이 필수이며, 미예약 시 교내 출입이 제한됩니다.
-                        </p>
+                        <h3 data-i18n="p1Title" class="text-lg font-bold text-slate-900 mb-2">사전 예약 의무화</h3>
+                        <p data-i18n="p1Desc" class="text-sm text-slate-600 leading-relaxed">학부모님을 포함한 외부 방문객은 방문 전 사전 예약이 필수이며, 예약 없이 방문 시 출입이 제한됩니다.</p>
                     </div>
 
-                    <!-- 카드 2 -->
                     <div class="bg-surface rounded-2xl p-6 border border-slate-200/80 hover:border-primary/30 hover:shadow-md transition-all">
-                        <div class="w-12 h-12 rounded-xl bg-accent-light text-accent flex items-center justify-center mb-5">
+                        <div class="w-12 h-12 rounded-xl bg-accent-light text-accent flex items-center justify-center mb-4">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/>
                             </svg>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">신원 확인 및 보안 강화</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            등교 전 시간대를 포함해 신원과 방문 목적을 철저히 확인하며, 보안 검색 및 스마트 출입관리가 도입됩니다.
-                        </p>
+                        <h3 data-i18n="p2Title" class="text-lg font-bold text-slate-900 mb-2">신원 확인 및 일일방문증</h3>
+                        <p data-i18n="p2Desc" class="text-sm text-slate-600 leading-relaxed">정문 지킴이실에서 신분증 확인 및 방문 기록 후 교부되는 일일방문증을 교내에서 패용해 주세요.</p>
                     </div>
 
-                    <!-- 카드 3 -->
                     <div class="bg-surface rounded-2xl p-6 border border-slate-200/80 hover:border-primary/30 hover:shadow-md transition-all">
-                        <div class="w-12 h-12 rounded-xl bg-primary-light text-primary flex items-center justify-center mb-5">
+                        <div class="w-12 h-12 rounded-xl bg-primary-light text-primary flex items-center justify-center mb-4">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                             </svg>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">출입구 일원화 및 동선 제한</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            정문 등 지정된 출입구만 이용 가능하며, 사전 승인된 지정 장소 외 구역(교실 등) 출입이 금지됩니다.
-                        </p>
-                    </div>
-
-                    <!-- 카드 4 -->
-                    <div class="bg-surface rounded-2xl p-6 border border-slate-200/80 hover:border-primary/30 hover:shadow-md transition-all">
-                        <div class="w-12 h-12 rounded-xl bg-accent-light text-accent flex items-center justify-center mb-5">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">안전 인력 상시 배치</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            학교보안관 및 배움터지킴이가 상시 근무하며, 부재 시 대체 인력을 지정해 출입 관리 공백을 해소합니다.
-                        </p>
+                        <h3 data-i18n="p3Title" class="text-lg font-bold text-slate-900 mb-2">정문 출입 및 안내 동선 준수</h3>
+                        <p data-i18n="p3Desc" class="text-sm text-slate-600 leading-relaxed">정문으로 출입해 주시고, 승인된 방문 목적에 따라 안내된 구역만 이용해 주세요.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 4. 표준 학교 방문 절차 (5단계 인터랙티브 스텝퍼) -->
-        <section id="steps" class="py-16 sm:py-24 bg-surface">
+        <!-- 4. 표준 학교 방문 절차 (5단계 + 체크리스트) -->
+        <section id="steps" class="py-14 sm:py-20 bg-surface">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
                     <span class="text-sm font-bold text-primary tracking-wide uppercase">5-Step Process</span>
-                    <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900">표준 학교 방문 절차</h2>
-                    <p class="mt-3 text-slate-600 text-sm sm:text-base">각 단계를 클릭하여 방문 시 유의사항을 확인해 보세요.</p>
+                    <h2 data-i18n="stepsTitle" class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900">표준 학교 방문 절차</h2>
+                    <p data-i18n="stepsDesc" class="mt-3 text-slate-600 text-sm sm:text-base">방문 단계를 확인하고 방문 전 체크리스트를 점검해 주세요.</p>
                 </div>
 
-                <!-- 5단계 타임라인/스텝퍼 -->
-                <div class="space-y-4">
-                    <!-- Step 1 -->
-                    <div class="step-card cursor-pointer bg-white rounded-2xl p-5 sm:p-6 border-2 border-primary shadow-sm transition-all" data-step="1">
-                        <div class="flex items-start gap-4">
-                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-white font-bold flex items-center justify-center text-base shadow-sm">1</div>
-                            <div class="flex-1">
-                                <div class="flex flex-wrap items-center gap-2 mb-1">
-                                    <h3 class="text-lg font-bold text-slate-900">사전 방문 예약 (필수)</h3>
-                                    <span class="px-2.5 py-0.5 text-xs font-semibold bg-primary-light text-primary rounded-full">방문 전</span>
-                                </div>
-                                <p class="text-sm sm:text-base text-slate-600">웹사이트 온라인 예약 또는 담당 교직원(담임교사, 행정실 등)과의 사전 연락을 통해 방문 일시, 목적, 인적사항을 등록합니다.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Step 2 -->
-                    <div class="step-card cursor-pointer bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 hover:border-primary/40 shadow-sm transition-all" data-step="2">
-                        <div class="flex items-start gap-4">
-                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center text-base">2</div>
-                            <div class="flex-1">
-                                <div class="flex flex-wrap items-center gap-2 mb-1">
-                                    <h3 class="text-lg font-bold text-slate-900">지킴이실(학생안전보호실) 경유 및 신원 확인</h3>
-                                    <span class="px-2.5 py-0.5 text-xs font-semibold bg-slate-100 text-slate-600 rounded-full">정문 도착</span>
-                                </div>
-                                <p class="text-sm sm:text-base text-slate-600">정문 지킴이실에 방문하여 예약 내역을 확인하고, 방문객 관리대장 작성 후 신분증을 제출합니다. <span class="text-accent font-medium">(제출한 신분증은 교내 체류 중 안전하게 보관)</span></p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Step 3 -->
-                    <div class="step-card cursor-pointer bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 hover:border-primary/40 shadow-sm transition-all" data-step="3">
-                        <div class="flex items-start gap-4">
-                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center text-base">3</div>
-                            <div class="flex-1">
-                                <div class="flex flex-wrap items-center gap-2 mb-1">
-                                    <h3 class="text-lg font-bold text-slate-900">일일방문증 발급 및 패용</h3>
-                                    <span class="px-2.5 py-0.5 text-xs font-semibold bg-slate-100 text-slate-600 rounded-full">출입 승인</span>
-                                </div>
-                                <p class="text-sm sm:text-base text-slate-600">신원 확인이 완료되면 교부받은 '일일방문증'을 교내에 체류하는 동안 외부에서 잘 보이도록 목에 착용합니다.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Step 4 -->
-                    <div class="step-card cursor-pointer bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 hover:border-primary/40 shadow-sm transition-all" data-step="4">
-                        <div class="flex items-start gap-4">
-                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center text-base">4</div>
-                            <div class="flex-1">
-                                <div class="flex flex-wrap items-center gap-2 mb-1">
-                                    <h3 class="text-lg font-bold text-slate-900">지정 장소 이동 및 용무 처리</h3>
-                                    <span class="px-2.5 py-0.5 text-xs font-semibold bg-slate-100 text-slate-600 rounded-full">동선 준수</span>
-                                </div>
-                                <p class="text-sm sm:text-base text-slate-600">지킴이의 안내에 따라 사전 약속된 장소(상담실, 행정실 등)로만 이동하여 용무를 처리합니다. 지정 구역 외 교실 방문은 삼가 주세요.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Step 5 -->
-                    <div class="step-card cursor-pointer bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 hover:border-primary/40 shadow-sm transition-all" data-step="5">
-                        <div class="flex items-start gap-4">
-                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-slate-100 text-slate-700 font-bold flex items-center justify-center text-base">5</div>
-                            <div class="flex-1">
-                                <div class="flex flex-wrap items-center gap-2 mb-1">
-                                    <h3 class="text-lg font-bold text-slate-900">방문증 반납 및 신분증 회수</h3>
-                                    <span class="px-2.5 py-0.5 text-xs font-semibold bg-accent-light text-accent rounded-full">퇴교 완료</span>
-                                </div>
-                                <p class="text-sm sm:text-base text-slate-600">용무가 끝나면 지킴이실에 일일방문증을 반납하고, 보관했던 신분증을 돌려받은 뒤 안전하게 퇴교합니다.</p>
-                            </div>
-                        </div>
-                    </div>
+                <div class="space-y-3.5" id="stepsContainer">
+                    <!-- JS로 다국어 및 단계 렌더링 -->
                 </div>
 
-                <!-- 방문 전 필수 체크리스트 박스 -->
-                <div class="mt-10 bg-accent-light/70 border border-accent/20 rounded-2xl p-6 sm:p-8">
+                <!-- 방문 전 필수 체크리스트 -->
+                <div class="mt-8 bg-accent-light/70 border border-accent/20 rounded-2xl p-5 sm:p-7">
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-8 h-8 rounded-lg bg-accent text-white flex items-center justify-center">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
                             </svg>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900">방문 전 필수 체크리스트</h3>
+                        <h3 data-i18n="chkTitle" class="text-lg font-bold text-slate-900">방문 전 필수 체크리스트</h3>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                         <label class="flex items-center gap-3 bg-white p-4 rounded-xl border border-accent/15 cursor-pointer hover:border-accent/40 transition-colors">
                             <input type="checkbox" class="w-5 h-5 rounded text-accent focus:ring-accent border-slate-300">
-                            <span class="text-sm font-medium text-slate-700">신분증 지참 (주민등록증·운전면허증 등)</span>
+                            <span data-i18n="chk1" class="text-sm font-medium text-slate-700">실물 신분증 지참</span>
                         </label>
                         <label class="flex items-center gap-3 bg-white p-4 rounded-xl border border-accent/15 cursor-pointer hover:border-accent/40 transition-colors">
                             <input type="checkbox" class="w-5 h-5 rounded text-accent focus:ring-accent border-slate-300">
-                            <span class="text-sm font-medium text-slate-700">모바일 예약 확인증 / 문자 준비</span>
+                            <span data-i18n="chk2" class="text-sm font-medium text-slate-700">예약번호 / 확인증 준비</span>
                         </label>
                         <label class="flex items-center gap-3 bg-white p-4 rounded-xl border border-accent/15 cursor-pointer hover:border-accent/40 transition-colors">
                             <input type="checkbox" class="w-5 h-5 rounded text-accent focus:ring-accent border-slate-300">
-                            <span class="text-sm font-medium text-slate-700">정문 지킴이실 이용 (후문 출입 제한)</span>
+                            <span data-i18n="chk3" class="text-sm font-medium text-slate-700">정문 지킴이실 경유</span>
                         </label>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 5. 온라인 사전 방문 예약 (인터랙티브 폼 + 모의 예약증 발급) -->
-        <section id="reservation" class="py-16 sm:py-24 bg-white border-y border-slate-100">
-            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-10 sm:mb-12">
-                    <span class="text-sm font-bold text-primary tracking-wide uppercase">Online Reservation</span>
-                    <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900">온라인 사전 방문 예약</h2>
-                    <p class="mt-3 text-slate-600 text-sm sm:text-base">방문 정보를 입력하시면 정문 지킴이실에 제시할 수 있는 모바일 예약 확인증이 즉시 발급됩니다.</p>
+        <!-- 5. 탭/뷰 전환 포털: [방문 안내 및 사전예약] · [사전예약 조회] · [관리자 승인 화면] -->
+        <section id="portal" class="py-16 sm:py-24 bg-white border-y border-slate-100">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="text-sm font-bold text-primary tracking-wide uppercase">Visit Management Portal</span>
+                    <h2 data-i18n="portalTitle" class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900">사전예약 · 예약조회 · 관리자 승인</h2>
+                    <p data-i18n="portalDesc" class="mt-2 text-slate-600 text-sm sm:text-base">원하는 탭을 선택해 예약을 신청·조회하거나 교직원/지킴이실 승인 화면을 테스트해 보세요.</p>
                 </div>
 
-                <!-- 예약 입력 폼 컨테이너 -->
-                <div id="reservationFormContainer" class="bg-surface rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm">
-                    <form id="visitForm" class="space-y-6" novalidate>
-                        <!-- 에러 메시지 배너 (alert 대체) -->
-                        <div id="formErrorBanner" class="hidden p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium flex items-center gap-2">
-                            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                <!-- 3개 메인 탭 버튼 -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-slate-100 p-2 rounded-2xl border border-slate-200 mb-8" role="tablist">
+                    <button type="button" data-tab="reserve" role="tab" aria-selected="true"
+                        class="portal-tab py-3.5 px-4 rounded-xl text-sm sm:text-base font-bold bg-primary text-white shadow-sm transition-all flex items-center justify-center gap-2">
+                        <span data-i18n="tabReserve">1. 방문 안내 및 사전예약</span>
+                    </button>
+                    <button type="button" data-tab="lookup" role="tab" aria-selected="false"
+                        class="portal-tab py-3.5 px-4 rounded-xl text-sm sm:text-base font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-2">
+                        <span data-i18n="tabLookup">2. 사전예약 조회</span>
+                    </button>
+                    <button type="button" data-tab="admin" role="tab" aria-selected="false"
+                        class="portal-tab py-3.5 px-4 rounded-xl text-sm sm:text-base font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-2">
+                        <span data-i18n="tabAdmin">3. 관리자 승인 화면</span>
+                        <span id="pendingBadge" class="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-800 font-bold">0</span>
+                    </button>
+                </div>
+
+                <!-- TAB 1: 방문 안내 및 사전예약 -->
+                <div id="tabPanel-reserve" class="tab-panel">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <!-- 예약 폼 -->
+                        <div id="reservationFormContainer" class="lg:col-span-7 bg-surface rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                            <h3 data-i18n="formHeading" class="text-xl font-bold text-slate-900 mb-5">사전 방문 예약 신청</h3>
+                            <form id="visitForm" class="space-y-5" novalidate>
+                                <div id="formErrorBanner" class="hidden p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium">
+                                    <span id="formErrorText"></span>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="visitorName" data-i18n="lblName" class="block text-sm font-semibold text-slate-700 mb-1.5">방문자 성함 *</label>
+                                        <input type="text" id="visitorName" required placeholder="예: 김민수"
+                                            class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary">
+                                    </div>
+                                    <div>
+                                        <label for="visitorPhone" data-i18n="lblPhone" class="block text-sm font-semibold text-slate-700 mb-1.5">휴대폰 번호 *</label>
+                                        <input type="tel" id="visitorPhone" required placeholder="예: 010-5555-7777"
+                                            class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="studentRelation" data-i18n="lblStudent" class="block text-sm font-semibold text-slate-700 mb-1.5">학생 / 관계 *</label>
+                                        <input type="text" id="studentRelation" required placeholder="예: 2학년 3반 박하준 / 부"
+                                            class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary">
+                                    </div>
+                                    <div>
+                                        <!-- 1번 드롭다운: 방문 목적 선택 -->
+                                        <label for="visitPurpose" data-i18n="lblPurpose" class="block text-sm font-semibold text-slate-700 mb-1.5">방문 목적 *</label>
+                                        <select id="visitPurpose" required
+                                            class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary">
+                                            <option value="">선택하세요</option>
+                                            <option value="학부모 상담">학부모 상담</option>
+                                            <option value="교직원 면담">교직원 면담</option>
+                                            <option value="행정 업무">행정 업무</option>
+                                            <option value="물품 전달">물품 전달</option>
+                                            <option value="기타">기타</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="visitDate" data-i18n="lblDate" class="block text-sm font-semibold text-slate-700 mb-1.5">방문 날짜 *</label>
+                                        <input type="date" id="visitDate" required
+                                            class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary">
+                                    </div>
+                                    <div>
+                                        <!-- 2번 드롭다운: 방문 시간 선택 (08:30 ~ 16:30, 30분 단위) -->
+                                        <label for="visitTime" data-i18n="lblTime" class="block text-sm font-semibold text-slate-700 mb-1.5">방문 시간 (30분 단위) *</label>
+                                        <select id="visitTime" required
+                                            class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary">
+                                            <option value="">시간 선택</option>
+                                            <option value="08:30">08:30</option>
+                                            <option value="09:00">09:00</option>
+                                            <option value="09:30">09:30</option>
+                                            <option value="10:00">10:00</option>
+                                            <option value="10:30">10:30</option>
+                                            <option value="11:00">11:00</option>
+                                            <option value="11:30">11:30</option>
+                                            <option value="12:00">12:00</option>
+                                            <option value="12:30">12:30</option>
+                                            <option value="13:00">13:00</option>
+                                            <option value="13:30">13:30</option>
+                                            <option value="14:00">14:00</option>
+                                            <option value="14:30">14:30</option>
+                                            <option value="15:00">15:00</option>
+                                            <option value="15:30">15:30</option>
+                                            <option value="16:00">16:00</option>
+                                            <option value="16:30">16:30</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <button type="submit" data-i18n="btnSubmitReserve" class="w-full py-4 px-6 bg-primary hover:bg-primary-dark text-white font-bold text-base rounded-2xl shadow-md hover:shadow-lg transition-all">
+                                    사전 예약 신청 및 확인증 발급
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- 모바일 방문 예약 확인증 (신청 직후 또는 최신 예약 표시) -->
+                        <div class="lg:col-span-5">
+                            <div id="latestPassCard" class="bg-white rounded-3xl border-2 border-primary/20 shadow-lg overflow-hidden">
+                                <div class="bg-primary text-white p-5 text-center">
+                                    <div class="flex items-center justify-center gap-2 mb-1">
+                                        <span id="passStatusBadge" class="px-3 py-0.5 rounded-full text-xs font-bold bg-amber-300 text-slate-900">승인 대기</span>
+                                    </div>
+                                    <h3 data-i18n="passTitle" class="text-lg font-bold">모바일 방문 예약 확인증</h3>
+                                    <p id="passSchoolSub" class="text-primary-light text-xs mt-0.5">월곡중학교 학생안전보호실</p>
+                                </div>
+                                <div class="p-6 space-y-4">
+                                    <div class="text-center pb-3 border-b border-dashed border-slate-200">
+                                        <p class="text-xs text-slate-500">예약번호</p>
+                                        <p id="passIdText" class="text-xl font-bold tracking-wider text-primary mt-0.5">WG-2026-1001</p>
+                                    </div>
+
+                                    <div id="passDetailList" class="space-y-2 text-sm"></div>
+
+                                    <div class="flex flex-col items-center justify-center pt-2">
+                                        <svg class="w-24 h-24 text-slate-800 border border-slate-200 rounded-xl p-2 bg-slate-50" viewBox="0 0 100 100" fill="currentColor" aria-label="방문 확인 QR 코드">
+                                            <rect x="8" y="8" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                                            <rect x="16" y="16" width="8" height="8"/>
+                                            <rect x="68" y="8" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                                            <rect x="76" y="16" width="8" height="8"/>
+                                            <rect x="8" y="68" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                                            <rect x="16" y="76" width="8" height="8"/>
+                                            <rect x="42" y="12" width="8" height="8"/>
+                                            <rect x="54" y="24" width="8" height="8"/>
+                                            <rect x="42" y="42" width="16" height="16" rx="2"/>
+                                            <rect x="68" y="44" width="8" height="8"/>
+                                            <rect x="82" y="56" width="10" height="8"/>
+                                            <rect x="44" y="68" width="8" height="10"/>
+                                            <rect x="64" y="72" width="12" height="8"/>
+                                            <rect x="80" y="78" width="12" height="14"/>
+                                        </svg>
+                                        <p data-i18n="passNotice" class="text-[11px] text-slate-500 text-center mt-2">정문 지킴이실에 본 확인증과 실물 신분증을 제시해 주세요.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: 사전예약 조회 및 취소 (본인 휴대폰 번호 전용) -->
+                <div id="tabPanel-lookup" class="tab-panel hidden">
+                    <div class="bg-surface rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                        <div>
+                            <h3 data-i18n="lookupHeading" class="text-xl font-bold text-slate-900">본인 휴대폰 번호로 사전예약 조회</h3>
+                            <p data-i18n="lookupSub" class="text-sm text-slate-600 mt-1">개인정보 보호를 위해 본인 휴대폰 번호와 정확히 일치하는 내역만 표시되며, 승인 여부를 확인할 수 있습니다.</p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="tel" id="lookupPhoneInput" placeholder="예: 010-2345-6789"
+                                class="flex-1 px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary">
+                            <button type="button" id="lookupSearchBtn" data-i18n="btnSearch"
+                                class="px-6 py-3 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-sm transition-colors">
+                                본인 예약 조회
+                            </button>
+                            <button type="button" id="lookupClearBtn" data-i18n="btnClear"
+                                class="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-semibold text-sm transition-colors">
+                                입력 초기화
+                            </button>
+                        </div>
+
+                        <div id="lookupResults" class="space-y-3"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: 관리자 승인 화면 (암호 인증 및 암호 변경 지원) -->
+                <div id="tabPanel-admin" class="tab-panel hidden">
+                    <!-- 관리자 암호 잠금 화면 -->
+                    <div id="adminLockGate" class="max-w-md mx-auto bg-surface rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm text-center space-y-5">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-primary-light text-primary flex items-center justify-center">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                             </svg>
-                            <span id="formErrorText">모든 필수 항목을 정확히 입력해 주세요.</span>
+                        </div>
+                        <div>
+                            <h3 data-i18n="adminLockTitle" class="text-xl font-bold text-slate-900">관리자 인증</h3>
+                            <p data-i18n="adminLockDesc" class="text-sm text-slate-600 mt-1">관리자 암호를 입력해야 승인 화면에 접속할 수 있습니다.</p>
+                            <p class="text-xs text-slate-500 mt-2">초기 암호: <strong id="currentDemoPinHint" class="text-primary">1234</strong></p>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            <!-- 방문자 성함 -->
-                            <div>
-                                <label for="visitorName" class="block text-sm font-semibold text-slate-700 mb-2">방문자 성함 <span class="text-red-500">*</span></label>
-                                <input type="text" id="visitorName" required placeholder="예: 김민수"
-                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all">
-                            </div>
-                            <!-- 연락처 -->
-                            <div>
-                                <label for="visitorPhone" class="block text-sm font-semibold text-slate-700 mb-2">연락처 <span class="text-red-500">*</span></label>
-                                <input type="tel" id="visitorPhone" required placeholder="예: 010-1234-5678"
-                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all">
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                            <!-- 학생 정보 -->
-                            <div>
-                                <label for="studentInfo" class="block text-sm font-semibold text-slate-700 mb-2">학생 정보 (학년/반/이름) <span class="text-red-500">*</span></label>
-                                <input type="text" id="studentInfo" required placeholder="예: 3학년 2반 김지우"
-                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all">
-                            </div>
-                            <!-- 방문 목적 -->
-                            <div>
-                                <label for="visitPurpose" class="block text-sm font-semibold text-slate-700 mb-2">방문 목적 <span class="text-red-500">*</span></label>
-                                <select id="visitPurpose" required
-                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all">
-                                    <option value="">방문 목적을 선택해 주세요</option>
-                                    <option value="담임교사 상담">담임교사 상담</option>
-                                    <option value="행정실 용무">행정실 용무</option>
-                                    <option value="학부모 봉사활동">학부모 봉사활동</option>
-                                    <option value="기타">기타</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                            <!-- 방문 희망 날짜 -->
-                            <div>
-                                <label for="visitDate" class="block text-sm font-semibold text-slate-700 mb-2">방문 희망 날짜 <span class="text-red-500">*</span></label>
-                                <input type="date" id="visitDate" required
-                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all">
-                            </div>
-                            <!-- 방문 희망 시간 -->
-                            <div>
-                                <label for="visitTime" class="block text-sm font-semibold text-slate-700 mb-2">방문 희망 시간 <span class="text-red-500">*</span></label>
-                                <select id="visitTime" required
-                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all">
-                                    <option value="">시간 선택</option>
-                                    <option value="09:00 ~ 10:00">09:00 ~ 10:00</option>
-                                    <option value="10:00 ~ 11:00">10:00 ~ 11:00</option>
-                                    <option value="11:00 ~ 12:00">11:00 ~ 12:00</option>
-                                    <option value="13:00 ~ 14:00">13:00 ~ 14:00</option>
-                                    <option value="14:00 ~ 15:00">14:00 ~ 15:00</option>
-                                    <option value="15:00 ~ 16:30">15:00 ~ 16:30</option>
-                                </select>
-                            </div>
-                            <!-- 담당 교직원명 -->
-                            <div>
-                                <label for="staffName" class="block text-sm font-semibold text-slate-700 mb-2">담당 교직원명 <span class="text-red-500">*</span></label>
-                                <input type="text" id="staffName" required placeholder="예: 이서연 선생님"
-                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-all">
-                            </div>
-                        </div>
-
-                        <div class="pt-2">
-                            <button type="submit" class="w-full py-4 px-6 bg-primary hover:bg-primary-dark text-white font-bold text-base rounded-2xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                                </svg>
-                                방문 예약 신청하기
+                        <form id="adminUnlockForm" class="space-y-3 text-left">
+                            <input type="password" id="adminPinInput" required placeholder="관리자 암호 입력"
+                                class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary">
+                            <p id="adminPinError" class="hidden text-xs font-semibold text-red-600"></p>
+                            <button type="submit" data-i18n="btnUnlockAdmin"
+                                class="w-full py-3.5 px-5 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-sm transition-colors">
+                                관리자 화면 열기
                             </button>
-                        </div>
-                    </form>
-                </div>
+                        </form>
+                    </div>
 
-                <!-- 모의 모바일 방문 예약 확인증 (신청 후 표시) -->
-                <div id="reservationPassContainer" class="hidden">
-                    <div class="bg-white rounded-3xl border-2 border-primary/20 shadow-xl overflow-hidden max-w-md mx-auto">
-                        <!-- 상단 헤더 -->
-                        <div class="bg-primary text-white p-6 text-center relative">
-                            <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-semibold mb-2">사전 예약 승인 완료</span>
-                            <h3 class="text-xl font-bold">모바일 방문 예약 확인증</h3>
-                            <p class="text-primary-light text-xs mt-1">햇살초등학교 학생안전보호실</p>
-                        </div>
-
-                        <!-- 본문 정보 & QR 코드 -->
-                        <div class="p-6 sm:p-8">
-                            <!-- 가짜 QR코드 SVG -->
-                            <div class="flex flex-col items-center justify-center mb-6">
-                                <div class="p-3 bg-white border-2 border-slate-200 rounded-2xl shadow-sm">
-                                    <svg class="w-32 h-32 text-slate-900" viewBox="0 0 100 100" fill="currentColor" aria-label="예약 확인용 QR코드">
-                                        <rect x="10" y="10" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
-                                        <rect x="17" y="17" width="11" height="11" rx="1"/>
-                                        <rect x="65" y="10" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
-                                        <rect x="72" y="17" width="11" height="11" rx="1"/>
-                                        <rect x="10" y="65" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
-                                        <rect x="17" y="72" width="11" height="11" rx="1"/>
-                                        <rect x="44" y="12" width="6" height="6"/>
-                                        <rect x="52" y="18" width="6" height="6"/>
-                                        <rect x="44" y="26" width="6" height="12"/>
-                                        <rect x="12" y="44" width="12" height="6"/>
-                                        <rect x="28" y="44" width="6" height="14"/>
-                                        <rect x="40" y="44" width="14" height="14" rx="2"/>
-                                        <rect x="60" y="44" width="8" height="6"/>
-                                        <rect x="74" y="44" width="14" height="6"/>
-                                        <rect x="60" y="56" width="6" height="14"/>
-                                        <rect x="72" y="56" width="16" height="6"/>
-                                        <rect x="44" y="64" width="10" height="8"/>
-                                        <rect x="44" y="78" width="6" height="10"/>
-                                        <rect x="56" y="74" width="14" height="14" rx="2"/>
-                                        <rect x="76" y="68" width="12" height="10"/>
-                                        <rect x="76" y="82" width="12" height="6"/>
-                                    </svg>
-                                </div>
-                                <div class="mt-3 flex items-center gap-2">
-                                    <span class="text-xs text-slate-500 font-medium">예약번호:</span>
-                                    <span id="passNumber" class="text-sm font-bold text-primary tracking-wider">HS-2026-0000</span>
-                                    <button type="button" id="copyPassNumBtn" class="text-xs px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-md transition-colors">복사</button>
-                                </div>
+                    <!-- 인증 후 관리자 승인 콘솔 -->
+                    <div id="adminConsoleView" class="hidden bg-surface rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-200">
+                            <div>
+                                <h3 data-i18n="adminHeading" class="text-xl font-bold text-slate-900">방문 신청 관리자 승인 콘솔</h3>
+                                <p data-i18n="adminSub" class="text-sm text-slate-600 mt-1">사전 예약 신청을 승인 또는 반려하고, 관리자 암호를 설정·변경할 수 있습니다.</p>
                             </div>
-
-                            <!-- 예약 상세 내역 -->
-                            <div class="space-y-3 border-t border-b border-dashed border-slate-200 py-5 text-sm">
-                                <div class="flex justify-between">
-                                    <span class="text-slate-500">방문자</span>
-                                    <span id="passVisitor" class="font-semibold text-slate-900"></span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-slate-500">학생 정보</span>
-                                    <span id="passStudent" class="font-semibold text-slate-900"></span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-slate-500">방문 일시</span>
-                                    <span id="passDateTime" class="font-semibold text-primary"></span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-slate-500">방문 목적</span>
-                                    <span id="passPurpose" class="font-semibold text-slate-900"></span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <span class="text-slate-500">담당 교직원</span>
-                                    <span id="passStaff" class="font-semibold text-slate-900"></span>
-                                </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" id="togglePinChangeBtn" data-i18n="btnOpenPinChange"
+                                    class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 transition-colors">
+                                    관리자 암호 설정/변경
+                                </button>
+                                <button type="button" id="lockAdminBtn" data-i18n="btnLockAdmin"
+                                    class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white transition-colors">
+                                    화면 잠금
+                                </button>
                             </div>
-
-                            <!-- 지킴이실 제시 안내 -->
-                            <div class="mt-5 p-4 rounded-xl bg-accent-light border border-accent/20 text-xs text-accent-dark leading-relaxed">
-                                <strong>[정문 지킴이실 제시 안내]</strong><br>
-                                학교 정문 지킴이실(학생안전보호실)에 본 확인증과 <strong>실물 신분증</strong>을 함께 제시해 주시면 일일방문증을 발급해 드립니다.
-                            </div>
-
-                            <!-- 새로 예약하기 버튼 -->
-                            <button type="button" id="resetFormBtn" class="mt-6 w-full py-3.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition-colors">
-                                새로 예약하기
-                            </button>
                         </div>
+
+                        <!-- 관리자 암호 변경 패널 -->
+                        <div id="pinChangePanel" class="hidden bg-white rounded-2xl p-5 border border-primary/20">
+                            <h4 data-i18n="pinChangeHeading" class="text-sm font-bold text-slate-900 mb-3">관리자 암호 설정 / 변경</h4>
+                            <form id="pinChangeForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                                <div>
+                                    <label for="currentPinForChange" data-i18n="lblCurrentPin" class="block text-xs font-semibold text-slate-600 mb-1">현재 암호</label>
+                                    <input type="password" id="currentPinForChange" required
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900">
+                                </div>
+                                <div>
+                                    <label for="newPinInput" data-i18n="lblNewPin" class="block text-xs font-semibold text-slate-600 mb-1">새 암호 (4자 이상)</label>
+                                    <input type="password" id="newPinInput" required minlength="4"
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900">
+                                </div>
+                                <button type="submit" data-i18n="btnSavePin"
+                                    class="py-2.5 px-4 rounded-xl bg-accent hover:bg-accent-dark text-white font-bold text-sm transition-colors">
+                                    새 암호 저장
+                                </button>
+                            </form>
+                            <p id="pinChangeMessage" class="hidden mt-2.5 text-xs font-semibold"></p>
+                        </div>
+
+                        <!-- 상태 필터 버튼 -->
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" data-filter="ALL" class="admin-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white">전체</button>
+                            <button type="button" data-filter="PENDING" class="admin-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">승인 대기</button>
+                            <button type="button" data-filter="APPROVED" class="admin-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">승인 완료</button>
+                            <button type="button" data-filter="REJECTED" class="admin-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">반려</button>
+                            <button type="button" data-filter="CANCELLED" class="admin-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50">취소됨</button>
+                        </div>
+
+                        <div id="adminList" class="space-y-3"></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 6. 주요 협조 사항 & 자주 묻는 질문 (FAQ 아코디언) -->
+        <!-- 6. 주요 협조 사항 & 자주 묻는 질문 (FAQ) -->
         <section id="faq" class="py-16 sm:py-24 bg-surface">
-            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-10 sm:mb-12">
-                    <span class="text-sm font-bold text-accent tracking-wide uppercase">Cooperation & FAQ</span>
-                    <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900">주요 협조 사항 & 자주 묻는 질문</h2>
-                    <p class="mt-3 text-slate-600 text-sm sm:text-base">학부모님께서 자주 문의하시는 예외 상황과 협조 사항을 정리했습니다.</p>
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                    <span class="text-sm font-bold text-accent tracking-wide uppercase">FAQ & Cooperation</span>
+                    <h2 data-i18n="faqTitle" class="mt-2 text-2xl sm:text-3xl font-bold text-slate-900">주요 협조 사항 & 자주 묻는 질문</h2>
                 </div>
-
-                <div class="space-y-3" id="faqAccordion">
-                    <!-- FAQ 1 -->
-                    <div class="accordion-item active bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-                        <button type="button" class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
-                            <span class="text-base font-bold text-slate-900">Q1. 준비물이나 물품을 아이에게 전달해야 할 때는 어떻게 하나요?</span>
-                            <svg class="accordion-icon w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                            </svg>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
-                                교육활동 중 학생 안전을 위해 건물 내부로 직접 출입하실 수 없습니다. 정문 <strong>지킴이실(학생안전보호실)</strong>에 학생의 학년·반·이름을 기재하여 물품을 맡겨 주시면, 쉬는 시간 등을 이용해 안전하게 학생에게 전달해 드립니다.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- FAQ 2 -->
-                    <div class="accordion-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-                        <button type="button" class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
-                            <span class="text-base font-bold text-slate-900">Q2. 등하교 시 자녀 배웅이나 마중을 위해 운동장/현관까지 들어갈 수 있나요?</span>
-                            <svg class="accordion-icon w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                            </svg>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
-                                등하교 시간대에도 외부인의 교내 출입이 제한됩니다. 학생들의 안전한 등하교 동선 확보를 위해 자녀 배웅과 마중은 <strong>교문 밖 지정 구역</strong>에서 진행해 주시기를 부탁드립니다.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- FAQ 3 -->
-                    <div class="accordion-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-                        <button type="button" class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
-                            <span class="text-base font-bold text-slate-900">Q3. 도서관 봉사나 학부모회 등 정기적으로 방문하는 경우는 매번 예약해야 하나요?</span>
-                            <svg class="accordion-icon w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                            </svg>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
-                                도서관 봉사활동, 녹색어머니회, 학부모회 등 정기적인 출입이 필요한 학부모님은 담당 부서를 통해 별도 신청 절차를 거쳐 <strong>'일반출입증'</strong>을 발급받으실 수 있습니다. 발급받은 출입증을 패용하시면 매번 사전 예약 없이 출입이 가능합니다.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- FAQ 4 -->
-                    <div class="accordion-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-                        <button type="button" class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
-                            <span class="text-base font-bold text-slate-900">Q4. 차량 출입과 방과 후 운동장 개방은 어떻게 운영되나요?</span>
-                            <svg class="accordion-icon w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                            </svg>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
-                                교내 교통사고 예방을 위해 외부 차량은 원칙적으로 출입이 통제됩니다. 또한 학교에서 지정한 <strong>운동장 개방 시간 외</strong>에는 출입증 미소지자의 교내 출입이 전면 금지됩니다.
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- FAQ 5 -->
-                    <div class="accordion-item bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-                        <button type="button" class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
-                            <span class="text-base font-bold text-slate-900">Q5. 갑작스러운 긴급 상황으로 예약 없이 방문해야 할 때는 어떻게 하나요?</span>
-                            <svg class="accordion-icon w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                            </svg>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
-                                자녀의 갑작스러운 질병·부상 등 긴급 상황이 발생한 경우, 방문 전 <strong>학교 대표번호 또는 담임교사에게 유선으로 먼저 연락</strong>해 주세요. 사전 확인 후 정문 지킴이실에서 신원 확인을 거쳐 제한적으로 출입하실 수 있습니다.
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <div id="faqAccordion" class="space-y-3.5"></div>
             </div>
         </section>
     </main>
 
     <!-- 7. 푸터 -->
-    <footer class="bg-slate-900 text-slate-300 py-12 sm:py-16">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-slate-800">
-                <!-- 학교 정보 -->
-                <div>
-                    <div class="flex items-center gap-2.5 mb-4">
-                        <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                            </svg>
-                        </div>
-                        <span class="text-lg font-bold text-white">햇살초등학교</span>
-                    </div>
-                    <p class="text-sm text-slate-400 leading-relaxed">
-                        우리 아이들이 안심하고 꿈을 키울 수 있는 안전한 학교 문화를 학부모님과 함께 만들어 갑니다.
-                    </p>
-                </div>
-
-                <!-- 주요 연락처 -->
-                <div>
-                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">주요 연락처</h4>
-                    <ul class="space-y-2.5 text-sm">
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent-light font-semibold">지킴이실(학생안전보호실):</span>
-                            <span>062-123-4567 (내선 101)</span>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <span class="text-accent-light font-semibold">행정실:</span>
-                            <span>062-123-4568 (내선 201)</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- 출입 가능 시간 -->
-                <div>
-                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">정규 출입 가능 시간</h4>
-                    <p class="text-sm text-slate-300 font-medium">평일 08:30 ~ 16:30</p>
-                    <p class="text-xs text-slate-400 mt-2">※ 주말·공휴일 및 정규 시간 외 출입은 사전 승인된 경우에 한해 가능합니다.</p>
-                </div>
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+            <div class="space-y-2">
+                <p data-i18n="footerSchool" class="text-base font-bold text-white">월곡중학교</p>
+                <p data-i18n="footerAddress" class="text-slate-400">광주광역시 광산구 월곡산정로 95 (월곡동)</p>
+                <p data-i18n="footerTagline" class="text-slate-400">안전하고 신뢰받는 교육환경을 함께 만듭니다.</p>
             </div>
-
-            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-                <p>© 2026 햇살초등학교. All rights reserved.</p>
-                <p class="text-accent-light/80 font-medium">"조금의 번거로움이 우리 아이의 평생 안전을 지킵니다."</p>
+            <div class="space-y-1.5">
+                <p data-i18n="footerContactTitle" class="text-sm font-bold text-white mb-2">주요 연락처</p>
+                <p><span data-i18n="lblOfficeMain" class="text-slate-400">대표전화(교무실):</span> <span class="font-semibold text-white">062-950-7655</span></p>
+                <p><span data-i18n="lblOfficeAdmin" class="text-slate-400">행정실:</span> <span class="font-semibold text-white">062-950-7605</span></p>
+                <p><span data-i18n="lblFax" class="text-slate-400">팩스:</span> <span class="font-semibold text-white">062-950-7690</span></p>
+            </div>
+            <div class="space-y-1.5">
+                <p data-i18n="footerHoursTitle" class="text-sm font-bold text-white mb-2">출입 안내</p>
+                <p data-i18n="footerHours" class="text-slate-300">평일 08:30 ~ 16:30 (정문 지킴이실 경유)</p>
+                <p data-i18n="footerHoursNote" class="text-xs text-slate-400 pt-1">※ 사전 예약 및 신분증 확인 후 일일방문증을 패용해 주세요.</p>
             </div>
         </div>
     </footer>
 
-    <!-- 복사 완료 토스트 메시지 -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-xl text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
-        예약번호가 클립보드에 복사되었습니다.
-    </div>
+    <!-- 토스트 알림 배너 -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900 text-white text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
-    <!-- JavaScript 인터랙션 로직 -->
+    <!-- 애플리케이션 상태 및 다국어/예약/조회/관리자암호 로직 -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // 1. 모바일 메뉴 토글
-            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-            const mobileMenu = document.getElementById('mobileMenu');
-            const mobileLinks = document.querySelectorAll('.mobile-link');
+            // 30분 단위 방문 시간 목록 생성 (08:30 ~ 16:30)
+            const TIME_SLOTS_30MIN = [];
+            for (let mins = 8 * 60 + 30; mins <= 16 * 60 + 30; mins += 30) {
+                const hh = String(Math.floor(mins / 60)).padStart(2, '0');
+                const mm = String(mins % 60).padStart(2, '0');
+                TIME_SLOTS_30MIN.push(`${hh}:${mm}`);
+            }
 
-            mobileMenuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
+            // 휴대폰 번호 숫자 정규화 헬퍼
+            function normalizePhone(val) {
+                return String(val || '').replace(/\D/g, '');
+            }
 
-            mobileLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileMenu.classList.add('hidden');
+            // 다국어 사전 (KO 기본 + RU, VI, SI, TH, JA, EN)
+            const I18N = {
+                ko: {
+                    pageTitle: '월곡중학교 | 안전한 학교 방문 안내',
+                    brandSchool: '월곡중학교',
+                    brandSub: '안전한 학교 방문 안내',
+                    navPolicy: '정책 안내',
+                    navSteps: '방문 절차',
+                    navPortal: '예약·조회·승인',
+                    navFaq: '협조사항·FAQ',
+                    heroBadge: '2026년 12월 개정 · 학교 출입 관리 지침 반영',
+                    heroTitle: '월곡중학교 안전한 방문,<br class="hidden sm:inline"><span class="text-primary">사전 예약</span>으로 함께 지켜주세요.',
+                    heroDesc: '외부인 학교 출입 통제 및 사전예약제 지침에 따라, 학부모님과 방문객은 사전 예약 후 정문 지킴이실을 거쳐 출입해 주시기 바랍니다.',
+                    ctaReserve: '사전 방문 예약하기',
+                    ctaLookup: '본인 예약 조회',
+                    policyTitle: '2026년 12월 주요 변경 사항',
+                    policyDesc: '학부모님과 방문객의 안전한 교내 출입을 위해 방문 절차가 정비되었습니다.',
+                    p1Title: '사전 예약 의무화',
+                    p1Desc: '학부모님을 포함한 외부 방문객은 방문 전 사전 예약이 필수이며, 예약 없이 방문 시 출입이 제한됩니다.',
+                    p2Title: '신원 확인 및 일일방문증',
+                    p2Desc: '정문 지킴이실에서 신분증 확인 및 방문 기록 후 교부되는 일일방문증을 교내에서 패용해 주세요.',
+                    p3Title: '정문 출입 및 안내 동선 준수',
+                    p3Desc: '정문으로 출입해 주시고, 승인된 방문 목적에 따라 안내된 구역만 이용해 주세요.',
+                    stepsTitle: '표준 학교 방문 절차',
+                    stepsDesc: '5단계 절차를 따라 방문해 주시고, 방문 전 체크리스트를 확인해 주세요.',
+                    chkTitle: '방문 전 필수 체크리스트',
+                    chk1: '실물 신분증 지참',
+                    chk2: '예약번호 / 확인증 준비',
+                    chk3: '정문 지킴이실 경유',
+                    portalTitle: '사전예약 · 본인예약조회 · 관리자승인',
+                    portalDesc: '사전 예약을 신청하거나 본인 휴대폰 번호로 승인 여부를 조회할 수 있습니다.',
+                    tabReserve: '1. 방문 안내 및 사전예약',
+                    tabLookup: '2. 사전예약 조회',
+                    tabAdmin: '3. 관리자 승인 화면',
+                    formHeading: '사전 방문 예약 신청',
+                    lblName: '방문자 성함 *',
+                    lblPhone: '휴대폰 번호 *',
+                    lblStudent: '학생 / 관계 *',
+                    lblPurpose: '방문 목적 *',
+                    lblDate: '방문 날짜 *',
+                    lblTime: '방문 시간 (30분 단위) *',
+                    purposePlaceholder: '선택하세요',
+                    timePlaceholder: '시간 선택',
+                    btnSubmitReserve: '사전 예약 신청 및 확인증 발급',
+                    passTitle: '모바일 방문 예약 확인증',
+                    passSchoolSub: '월곡중학교 학생안전보호실',
+                    passNotice: '정문 지킴이실에 본 확인증과 실물 신분증을 제시해 주세요.',
+                    lookupHeading: '본인 휴대폰 번호로 사전예약 조회',
+                    lookupSub: '개인정보 보호를 위해 본인 휴대폰 번호와 정확히 일치하는 내역만 표시되며, 승인 여부를 확인할 수 있습니다.',
+                    btnSearch: '본인 예약 조회',
+                    btnClear: '입력 초기화',
+                    adminLockTitle: '관리자 인증',
+                    adminLockDesc: '관리자 암호를 입력해야 승인 화면에 접속할 수 있습니다.',
+                    btnUnlockAdmin: '관리자 화면 열기',
+                    adminHeading: '방문 신청 관리자 승인 콘솔',
+                    adminSub: '사전 예약 신청을 승인 또는 반려하고, 관리자 암호를 설정·변경할 수 있습니다.',
+                    btnOpenPinChange: '관리자 암호 설정/변경',
+                    btnLockAdmin: '화면 잠금',
+                    pinChangeHeading: '관리자 암호 설정 / 변경',
+                    lblCurrentPin: '현재 암호',
+                    lblNewPin: '새 암호 (4자 이상)',
+                    btnSavePin: '새 암호 저장',
+                    faqTitle: '주요 협조 사항 & 자주 묻는 질문',
+                    footerSchool: '월곡중학교',
+                    footerAddress: '광주광역시 광산구 월곡산정로 95 (월곡동)',
+                    footerTagline: '안전하고 신뢰받는 교육환경을 함께 만듭니다.',
+                    footerContactTitle: '주요 연락처',
+                    lblOfficeMain: '대표전화(교무실):',
+                    lblOfficeAdmin: '행정실:',
+                    lblFax: '팩스:',
+                    footerHoursTitle: '출입 안내',
+                    footerHours: '평일 08:30 ~ 16:30 (정문 지킴이실 경유)',
+                    footerHoursNote: '※ 사전 예약 및 신분증 확인 후 일일방문증을 패용해 주세요.',
+                    purposes: [
+                        { value: '학부모 상담', label: '학부모 상담' },
+                        { value: '교직원 면담', label: '교직원 면담' },
+                        { value: '행정 업무', label: '행정 업무' },
+                        { value: '물품 전달', label: '물품 전달' },
+                        { value: '기타', label: '기타' }
+                    ],
+                    steps: [
+                        { n: '1', t: '사전 방문 예약 (필수)', d: '온라인 또는 사전 연락을 통해 방문 일시, 목적, 인적사항을 예약합니다.' },
+                        { n: '2', t: '지킴이실 경유 및 신원 확인', d: '정문 지킴이실에 방문하여 예약 내역을 확인하고 방문 기록 및 신분증을 제시합니다.' },
+                        { n: '3', t: '일일방문증 발급 및 패용', d: '신원 확인 후 교부받은 일일방문증을 교내 체류 중 잘 보이도록 착용합니다.' },
+                        { n: '4', t: '안내 구역 이동 및 용무 처리', d: '안내에 따라 방문 목적에 맞는 구역으로 이동하여 용무를 처리합니다.' },
+                        { n: '5', t: '방문증 반납 및 신분증 회수', d: '용무 종료 후 지킴이실에 방문증을 반납하고 신분증을 돌려받은 뒤 퇴교합니다.' }
+                    ],
+                    faqs: [
+                        { q: 'Q1. 준비물이나 물품을 학생에게 전달하려면 어떻게 하나요?', a: '건물 내부로 직접 출입하지 마시고 정문 지킴이실에 학생 학년·반·이름을 적어 맡겨 주세요. 안전하게 전달됩니다.' },
+                        { q: 'Q2. 등하교 시간 자녀 배웅이나 마중은 어디서 하나요?', a: '등하교 시간대에도 외부인의 교내 출입이 제한되므로, 자녀 배웅과 마중은 교문 밖에서 진행해 주세요.' },
+                        { q: 'Q3. 방문 목적에 해당하는 항목이 없을 때는 어떻게 선택하나요?', a: '방문 목적에서 "기타"를 선택하신 뒤 방문 일시와 연락처를 정확히 입력해 예약해 주세요.' },
+                        { q: 'Q4. 외부 차량 출입과 운동장 이용은 어떻게 되나요?', a: '안전사고 예방을 위해 외부 차량 출입은 원칙적으로 통제되며, 지정된 운동장 개방 시간 외 출입이 제한됩니다.' },
+                        { q: 'Q5. 긴급 상황으로 예약 없이 방문해야 할 때는 어떻게 하나요?', a: '먼저 대표전화(062-950-7655) 또는 담임교사에게 유선 연락 후 정문 지킴이실에서 신원 확인을 거쳐 안내받으세요.' }
+                    ],
+                    statusMap: {
+                        PENDING: '승인 대기',
+                        APPROVED: '승인 완료',
+                        REJECTED: '반려',
+                        CANCELLED: '취소됨'
+                    },
+                    statusDescMap: {
+                        PENDING: '교직원·관리자 승인 검토 중입니다.',
+                        APPROVED: '방문이 승인되었습니다. 신분증을 지참해 정문 지킴이실로 오세요.',
+                        REJECTED: '방문 신청이 반려되었습니다. 학교로 문의하거나 일정을 조정해 주세요.',
+                        CANCELLED: '예약이 취소된 상태입니다.'
+                    }
+                },
+                ru: {
+                    pageTitle: 'Школа Вольгок | Безопасное посещение школы',
+                    brandSchool: 'Школа Вольгок',
+                    brandSub: 'Безопасное посещение школы',
+                    navPolicy: 'Правила',
+                    navSteps: '5 шагов',
+                    navPortal: 'Запись · Поиск · Админ',
+                    navFaq: 'FAQ',
+                    heroBadge: 'Обновление дек. 2026 · Правила доступа в школу',
+                    heroTitle: 'Безопасный визит в школу Вольгок —<br class="hidden sm:inline"><span class="text-primary">Предварительная запись</span>.',
+                    heroDesc: 'По новым правилам родители и гости должны записаться заранее и пройти через пост охраны у главных ворот.',
+                    ctaReserve: 'Записаться на визит',
+                    ctaLookup: 'Поиск по телефону',
+                    policyTitle: 'Изменения правил (декабрь 2026)',
+                    policyDesc: 'Порядок посещения обновлён для безопасности учащихся и гостей.',
+                    p1Title: 'Обязательная запись',
+                    p1Desc: 'Предварительная запись обязательна для всех гостей, включая родителей.',
+                    p2Title: 'Проверка личности и пропуск',
+                    p2Desc: 'Предъявите документ на посту охраны у главных ворот и носите временный пропуск.',
+                    p3Title: 'Главный вход и маршрут',
+                    p3Desc: 'Входите через главные ворота и следуйте в зону, указанную для цели визита.',
+                    stepsTitle: 'Порядок посещения в 5 шагов',
+                    stepsDesc: 'Следуйте 5 шагам и проверьте чек-лист перед визитом.',
+                    chkTitle: 'Чек-лист перед визитом',
+                    chk1: 'Оригинал документа (ID)',
+                    chk2: 'Номер записи готов',
+                    chk3: 'Оформление на посту охраны',
+                    portalTitle: 'Запись · Поиск по номеру · Согласование',
+                    portalDesc: 'Оформите запись или проверьте статус одобрения по своему номеру телефона.',
+                    tabReserve: '1. Инфо и запись',
+                    tabLookup: '2. Проверка записи',
+                    tabAdmin: '3. Панель одобрения',
+                    formHeading: 'Заявка на посещение школы',
+                    lblName: 'Имя посетителя *',
+                    lblPhone: 'Мобильный телефон *',
+                    lblStudent: 'Ученик / Родство *',
+                    lblPurpose: 'Цель визита *',
+                    lblDate: 'Дата визита *',
+                    lblTime: 'Время визита (шаг 30 мин) *',
+                    purposePlaceholder: 'Выберите',
+                    timePlaceholder: 'Выберите время',
+                    btnSubmitReserve: 'Отправить и получить пропуск',
+                    passTitle: 'Электронный пропуск посетителя',
+                    passSchoolSub: 'Служба безопасности школы Вольгок',
+                    passNotice: 'Покажите этот пропуск и документ на посту охраны у главных ворот.',
+                    lookupHeading: 'Проверка записи по мобильному телефону',
+                    lookupSub: 'В целях защиты данных показываются только записи с точным совпадением вашего номера телефона и статус одобрения.',
+                    btnSearch: 'Найти мою запись',
+                    btnClear: 'Очистить',
+                    adminLockTitle: 'Вход для администратора',
+                    adminLockDesc: 'Введите пароль администратора для доступа к экрану согласования.',
+                    btnUnlockAdmin: 'Открыть панель',
+                    adminHeading: 'Панель согласования заявок',
+                    adminSub: 'Одобряйте или отклоняйте заявки и задавайте/меняйте пароль администратора.',
+                    btnOpenPinChange: 'Настройка пароля',
+                    btnLockAdmin: 'Заблокировать',
+                    pinChangeHeading: 'Установка / смена пароля администратора',
+                    lblCurrentPin: 'Текущий пароль',
+                    lblNewPin: 'Новый пароль (от 4 симв.)',
+                    btnSavePin: 'Сохранить пароль',
+                    faqTitle: 'Взаимодействие и частые вопросы',
+                    footerSchool: 'Школа Вольгок',
+                    footerAddress: '95 Wolgoksanjeong-ro, Gwangsan-gu, Gwangju',
+                    footerTagline: 'Вместе создаём безопасную школьную среду.',
+                    footerContactTitle: 'Контакты',
+                    lblOfficeMain: 'Учебная часть:',
+                    lblOfficeAdmin: 'Администрация:',
+                    lblFax: 'Факс:',
+                    footerHoursTitle: 'Часы посещения',
+                    footerHours: 'Будни 08:30 ~ 16:30 (пост охраны)',
+                    footerHoursNote: '※ Требуются предварительная запись, документ и пропуск.',
+                    purposes: [
+                        { value: '학부모 상담', label: 'Консультация с родителями' },
+                        { value: '교직원 면담', label: 'Встреча с сотрудником' },
+                        { value: '행정 업무', label: 'Административный вопрос' },
+                        { value: '물품 전달', label: 'Передача вещей' },
+                        { value: '기타', label: 'Другое' }
+                    ],
+                    steps: [
+                        { n: '1', t: 'Предварительная запись', d: 'Согласуйте дату, время, цель и контактные данные заранее.' },
+                        { n: '2', t: 'Пост охраны и документ', d: 'Обратитесь на пост у главных ворот, запишитесь и предъявите документ.' },
+                        { n: '3', t: 'Получение пропуска', d: 'Носите выданный пропуск на видном месте на территории школы.' },
+                        { n: '4', t: 'Только указанная зона', d: 'Проходите только в зону, указанную для вашей цели визита.' },
+                        { n: '5', t: 'Возврат пропуска и выход', d: 'Верните пропуск на посту охраны, заберите документ и выйдите.' }
+                    ],
+                    faqs: [
+                        { q: 'Q1. Как передать вещи ребёнку?', a: 'Не заходите в учебные корпуса сами — оставьте подписанные вещи на посту охраны.' },
+                        { q: 'Q2. Где встречать и провожать ребёнка?', a: 'В часы прихода и ухода посторонним вход ограничен — встречайте за воротами.' },
+                        { q: 'Q3. Что выбрать, если нужной цели нет в списке?', a: 'Выберите «Другое» и укажите дату, слот 30 мин и номер телефона.' },
+                        { q: 'Q4. Въезд на авто и школьный стадион?', a: 'Въезд постороннего транспорта ограничен, стадион доступен в отведённые часы.' },
+                        { q: 'Q5. Что делать при срочном визите?', a: 'Сначала позвоните в школу (062-950-7655) или классному руководителю, затем пройдите проверку.' }
+                    ],
+                    statusMap: {
+                        PENDING: 'На рассмотрении',
+                        APPROVED: 'Одобрено',
+                        REJECTED: 'Отклонено',
+                        CANCELLED: 'Отменено'
+                    },
+                    statusDescMap: {
+                        PENDING: 'Заявка ожидает проверки сотрудником школы.',
+                        APPROVED: 'Визит одобрен. Возьмите документ и подойдите на пост охраны.',
+                        REJECTED: 'Заявка отклонена. Свяжитесь со школой или выберите другое время.',
+                        CANCELLED: 'Эта запись отменена.'
+                    }
+                },
+                vi: {
+                    pageTitle: 'Trường THCS Wolgok | Hướng Dẫn Thăm Trường An Toàn',
+                    brandSchool: 'Trường THCS Wolgok',
+                    brandSub: 'Hướng Dẫn Thăm Trường An Toàn',
+                    navPolicy: 'Chính sách',
+                    navSteps: '5 Bước thăm',
+                    navPortal: 'Đặt lịch · Tra cứu · Duyệt',
+                    navFaq: 'Hỏi đáp',
+                    heroBadge: 'Cập nhật 12/2026 · Quy định kiểm soát ra vào trường học',
+                    heroTitle: 'Thăm Trường THCS Wolgok An Toàn,<br class="hidden sm:inline">Hãy <span class="text-primary">Đặt Lịch Trước</span>.',
+                    heroDesc: 'Theo quy định mới, phụ huynh và khách thăm cần đặt lịch trước và đăng ký tại phòng bảo vệ cổng chính.',
+                    ctaReserve: 'Đặt lịch thăm trường',
+                    ctaLookup: 'Tra cứu theo SĐT',
+                    policyTitle: 'Điểm Mới Tháng 12/2026',
+                    policyDesc: 'Quy trình thăm trường được sắp xếp gọn gàng để đảm bảo an toàn.',
+                    p1Title: 'Bắt buộc đặt lịch trước',
+                    p1Desc: 'Khách ngoài kể cả phụ huynh phải đặt lịch trước; vào trường không đặt lịch sẽ bị hạn chế.',
+                    p2Title: 'Kiểm tra giấy tờ & thẻ thăm',
+                    p2Desc: 'Xuất trình giấy tờ tại phòng bảo vệ cổng chính và đeo thẻ khách thăm khi ở trường.',
+                    p3Title: 'Vào cổng chính & đúng hướng dẫn',
+                    p3Desc: 'Ra vào cổng chính và di chuyển đúng khu vực được hướng dẫn theo mục đích thăm.',
+                    stepsTitle: 'Quy Trình Thăm Trường 5 Bước',
+                    stepsDesc: 'Thực hiện đúng 5 bước và kiểm tra danh sách trước khi đến.',
+                    chkTitle: 'Danh sách kiểm tra trước khi đến',
+                    chk1: 'Mang giấy tờ tùy thân bản gốc',
+                    chk2: 'Chuẩn bị mã đặt lịch',
+                    chk3: 'Đăng ký tại bảo vệ cổng chính',
+                    portalTitle: 'Đặt lịch · Tra cứu SĐT · Phê duyệt',
+                    portalDesc: 'Đăng ký lịch thăm hoặc tra cứu trạng thái duyệt bằng chính số điện thoại của bạn.',
+                    tabReserve: '1. Hướng dẫn & Đặt lịch',
+                    tabLookup: '2. Tra cứu đặt lịch',
+                    tabAdmin: '3. Quản trị phê duyệt',
+                    formHeading: 'Đăng Ký Đặt Lịch Thăm Trường',
+                    lblName: 'Họ tên khách thăm *',
+                    lblPhone: 'Số điện thoại di động *',
+                    lblStudent: 'Học sinh / Quan hệ *',
+                    lblPurpose: 'Mục đích thăm *',
+                    lblDate: 'Ngày thăm *',
+                    lblTime: 'Giờ thăm (mỗi 30 phút) *',
+                    purposePlaceholder: 'Chọn mục đích',
+                    timePlaceholder: 'Chọn giờ',
+                    btnSubmitReserve: 'Gửi đăng ký & Nhận phiếu xác nhận',
+                    passTitle: 'Phiếu Xác Nhận Thăm Trường',
+                    passSchoolSub: 'Phòng An Toàn Trường THCS Wolgok',
+                    passNotice: 'Vui lòng xuất trình phiếu này và giấy tờ tùy thân tại phòng bảo vệ cổng chính.',
+                    lookupHeading: 'Tra Cứu Đặt Lịch Bằng Số Điện Thoại',
+                    lookupSub: 'Để bảo mật thông tin, hệ thống chỉ hiển thị lịch trùng khớp đúng số điện thoại bạn nhập cùng trạng thái phê duyệt.',
+                    btnSearch: 'Tra cứu lịch của tôi',
+                    btnClear: 'Xóa ô nhập',
+                    adminLockTitle: 'Xác Thực Quản Trị',
+                    adminLockDesc: 'Nhập mật khẩu quản trị để mở màn hình phê duyệt.',
+                    btnUnlockAdmin: 'Mở màn hình quản trị',
+                    adminHeading: 'Bảng Phê Duyệt Lịch Thăm',
+                    adminSub: 'Duyệt hoặc từ chối lịch thăm và thiết lập/đổi mật khẩu quản trị.',
+                    btnOpenPinChange: 'Đổi mật khẩu quản trị',
+                    btnLockAdmin: 'Khóa màn hình',
+                    pinChangeHeading: 'Thiết Lập / Đổi Mật Khẩu Quản Trị',
+                    lblCurrentPin: 'Mật khẩu hiện tại',
+                    lblNewPin: 'Mật khẩu mới (từ 4 ký tự)',
+                    btnSavePin: 'Lưu mật khẩu mới',
+                    faqTitle: 'Hợp Tác & Câu Hỏi Thường Gặp',
+                    footerSchool: 'Trường THCS Wolgok',
+                    footerAddress: '95 Wolgoksanjeong-ro, Gwangsan-gu, Gwangju',
+                    footerTagline: 'Cùng xây dựng môi trường học đường an toàn.',
+                    footerContactTitle: 'Số điện thoại liên hệ',
+                    lblOfficeMain: 'Văn phòng chính:',
+                    lblOfficeAdmin: 'Phòng hành chính:',
+                    lblFax: 'Fax:',
+                    footerHoursTitle: 'Giờ thăm trường',
+                    footerHours: 'Ngày thường 08:30 ~ 16:30 (Qua cổng chính)',
+                    footerHoursNote: '※ Cần đặt lịch trước, kiểm tra giấy tờ và đeo thẻ khách thăm.',
+                    purposes: [
+                        { value: '학부모 상담', label: 'Tư vấn phụ huynh' },
+                        { value: '교직원 면담', label: 'Gặp gỡ giáo viên/nhân viên' },
+                        { value: '행정 업무', label: 'Công việc hành chính' },
+                        { value: '물품 전달', label: 'Gửi đồ dùng' },
+                        { value: '기타', label: 'Khác' }
+                    ],
+                    steps: [
+                        { n: '1', t: 'Đặt lịch trước (Bắt buộc)', d: 'Đặt ngày, giờ, mục đích và thông tin liên hệ trước khi đến.' },
+                        { n: '2', t: 'Qua bảo vệ & kiểm tra giấy tờ', d: 'Đến bảo vệ cổng chính, ghi sổ và xuất trình giấy tờ tùy thân.' },
+                        { n: '3', t: 'Nhận & đeo thẻ khách thăm', d: 'Đeo thẻ khách thăm ở vị trí dễ nhìn trong suốt thời gian ở trường.' },
+                        { n: '4', t: 'Đi đúng khu vực được hướng dẫn', d: 'Di chuyển đến khu vực được hướng dẫn theo mục đích đã đăng ký.' },
+                        { n: '5', t: 'Trả thẻ & nhận lại giấy tờ', d: 'Trả thẻ tại phòng bảo vệ, nhận lại giấy tờ rồi rời trường.' }
+                    ],
+                    faqs: [
+                        { q: 'Q1. Gửi đồ dùng cho con thế nào?', a: 'Không tự vào tòa nhà; hãy gửi đồ có ghi tên, lớp tại phòng bảo vệ cổng chính.' },
+                        { q: 'Q2. Đưa đón con ở đâu?', a: 'Vui lòng đưa đón con ở bên ngoài cổng trường trong giờ cao điểm.' },
+                        { q: 'Q3. Nếu mục đích không có trong danh sách thì sao?', a: 'Hãy chọn "Khác" và nhập đúng ngày, khung giờ 30 phút cùng số điện thoại.' },
+                        { q: 'Q4. Xe ngoài và sân trường quy định ra sao?', a: 'Xe ngoài bị hạn chế ra vào và sân trường chỉ mở theo khung giờ quy định.' },
+                        { q: 'Q5. Trường hợp khẩn cấp cần đến gấp thì sao?', a: 'Hãy gọi điện trước cho trường (062-950-7655) hoặc giáo viên chủ nhiệm rồi kiểm tra tại cổng.' }
+                    ],
+                    statusMap: {
+                        PENDING: 'Chờ duyệt',
+                        APPROVED: 'Đã duyệt',
+                        REJECTED: 'Từ chối',
+                        CANCELLED: 'Đã hủy'
+                    },
+                    statusDescMap: {
+                        PENDING: 'Đang chờ nhà trường xem xét phê duyệt.',
+                        APPROVED: 'Lịch thăm đã được duyệt. Vui lòng mang giấy tờ đến cổng chính.',
+                        REJECTED: 'Yêu cầu thăm trường bị từ chối. Vui lòng liên hệ nhà trường hoặc đổi lịch.',
+                        CANCELLED: 'Lịch đặt này đã bị hủy.'
+                    }
+                },
+                si: {
+                    pageTitle: 'වොල්ගොක් මධ්‍ය විද්‍යාලය | ආරක්ෂිත පාසල් පිවිසුම් මඟපෙන්වීම',
+                    brandSchool: 'වොල්ගොක් මධ්‍ය විද්‍යාලය',
+                    brandSub: 'ආරක්ෂිත පාසල් පිවිසුම් මඟපෙන්වීම',
+                    navPolicy: 'ප්‍රතිපත්ති',
+                    navSteps: 'පියවර 5',
+                    navPortal: 'වෙන්කිරීම · සෙවීම · පරිපාලන',
+                    navFaq: 'FAQ',
+                    heroBadge: '2026 දෙසැම්බර් යාවත්කාලීනය · පාසල් පිවිසුම් පාලන මාර්ගෝපදේශ',
+                    heroTitle: 'වොල්ගොක් පාසලට ආරක්ෂිත පැමිණීම,<br class="hidden sm:inline"><span class="text-primary">පූර්ව වෙන්කිරීමෙන්</span> සුරකිමු.',
+                    heroDesc: 'නව මාර්ගෝපදේශ අනුව දෙමාපියන් සහ අමුත්තන් කල්තියා වෙන්කර ප්‍රධාන දොරටුවේ ආරක්ෂක කාර්යාලය හරහා ඇතුළු විය යුතුය.',
+                    ctaReserve: 'පැමිණීම වෙන්කරන්න',
+                    ctaLookup: 'දුරකථනයෙන් සොයන්න',
+                    policyTitle: '2026 දෙසැම්බර් ප්‍රධාන වෙනස්කම්',
+                    policyDesc: 'පාසල් භූමියේ ආරක්ෂාව වෙනුවෙන් පිවිසුම් ක්‍රියාවලිය සකස් කර ඇත.',
+                    p1Title: 'පූර්ව වෙන්කිරීම අනිවාර්යයි',
+                    p1Desc: 'දෙමාපියන් ඇතුළු සියලුම අමුත්තන් කල්තියා වෙන්කිරීම අනිවාර්ය වේ.',
+                    p2Title: 'හැඳුනුම්පත් පරීක්ෂාව සහ අමුත්තන්ගේ බලපත්‍රය',
+                    p2Desc: 'ප්‍රධාන දොරටුවේදී හැඳුනුම්පත පරීක්ෂා කර දින අමුත්තන්ගේ බලපත්‍රය පළඳින්න.',
+                    p3Title: 'ප්‍රධාන දොරටුව සහ මඟපෙන්වූ මාර්ගය',
+                    p3Desc: 'ප්‍රධාන දොරටුවෙන් ඇතුළු වී අනුමත කළ ස්ථානයේ පමණක් රැඳී සිටින්න.',
+                    stepsTitle: 'සම්මත පාසල් පිවිසුම් පියවර 5',
+                    stepsDesc: 'පියවර 5 අනුගමනය කර පැමිණීමට පෙර ලැයිස්තුව පරීක්ෂා කරන්න.',
+                    chkTitle: 'පැමිණීමට පෙර අත්‍යවශ්‍ය පරීක්ෂාව',
+                    chk1: 'මුල් හැඳුනුම්පත රැගෙන එන්න',
+                    chk2: 'වෙන්කිරීමේ අංකය සූදානම් කරන්න',
+                    chk3: 'ප්‍රධාන දොරටුවේ ආරක්ෂක කාර්යාලයට යන්න',
+                    portalTitle: 'වෙන්කිරීම · දුරකථන සෙවීම · අනුමැතිය',
+                    portalDesc: 'වෙන්කිරීමක් ඉදිරිපත් කරන්න හෝ ඔබගේ දුරකථන අංකයෙන් අනුමැතිය පරීක්ෂා කරන්න.',
+                    tabReserve: '1. විස්තර සහ වෙන්කිරීම',
+                    tabLookup: '2. වෙන්කිරීම සෙවීම',
+                    tabAdmin: '3. පරිපාලන අනුමැතිය',
+                    formHeading: 'පාසල් පැමිණීමේ අයදුම්පත',
+                    lblName: 'අමුත්තාගේ නම *',
+                    lblPhone: 'ජංගම දුරකථන අංකය *',
+                    lblStudent: 'ශිෂ්‍යයා / සම්බන්ධතාව *',
+                    lblPurpose: 'පැමිණීමේ අරමුණ *',
+                    lblDate: 'පැමිණෙන දිනය *',
+                    lblTime: 'පැමිණෙන වේලාව (විනාඩි 30) *',
+                    purposePlaceholder: 'තෝරන්න',
+                    timePlaceholder: 'වේලාව තෝරන්න',
+                    btnSubmitReserve: 'ඉදිරිපත් කර බලපත්‍රය ලබා ගන්න',
+                    passTitle: 'ජංගම පැමිණීමේ බලපත්‍රය',
+                    passSchoolSub: 'වොල්ගොක් පාසල් ආරක්ෂක කාර්යාලය',
+                    passNotice: 'මෙම බලපත්‍රය සහ හැඳුනුම්පත ප්‍රධාන දොරටුවේදී ඉදිරිපත් කරන්න.',
+                    lookupHeading: 'ජංගම දුරකථන අංකයෙන් වෙන්කිරීම සොයන්න',
+                    lookupSub: 'පෞද්ගලිකත්වය සඳහා ඔබ ඇතුළත් කළ දුරකථන අංකයට ගැළපෙන වෙන්කිරීම් පමණක් පෙන්වයි.',
+                    btnSearch: 'මගේ වෙන්කිරීම සොයන්න',
+                    btnClear: 'හිස් කරන්න',
+                    adminLockTitle: 'පරිපාලන සත්‍යාපනය',
+                    adminLockDesc: 'අනුමැති තිරයට පිවිසීමට පරිපාලන මුරපදය ඇතුළත් කරන්න.',
+                    btnUnlockAdmin: 'පරිපාලන තිරය විවෘත කරන්න',
+                    adminHeading: 'පැමිණීම් අනුමත කිරීමේ පුවරුව',
+                    adminSub: 'ඉල්ලීම් අනුමත කරන්න හෝ ප්‍රතික්ෂේප කරන්න, මුරපදය සකසන්න.',
+                    btnOpenPinChange: 'මුරපදය වෙනස් කරන්න',
+                    btnLockAdmin: 'තිරය අගුළු දමන්න',
+                    pinChangeHeading: 'පරිපාලන මුරපදය සැකසීම / වෙනස් කිරීම',
+                    lblCurrentPin: 'වත්මන් මුරපදය',
+                    lblNewPin: 'නව මුරපදය (අකුරු 4+)',
+                    btnSavePin: 'මුරපදය සුරකින්න',
+                    faqTitle: 'සහයෝගය සහ නිතර අසන ප්‍රශ්න',
+                    footerSchool: 'වොල්ගොක් මධ්‍ය විද්‍යාලය',
+                    footerAddress: '95 Wolgoksanjeong-ro, Gwangsan-gu, Gwangju',
+                    footerTagline: 'ආරක්ෂිත සහ විශ්වාසදායක පාසල් පරිසරයක් එක්ව ගොඩනඟමු.',
+                    footerContactTitle: 'සම්බන්ධතා අංක',
+                    lblOfficeMain: 'ප්‍රධාන කාර්යාලය:',
+                    lblOfficeAdmin: 'පරිපාලන කාර්යාලය:',
+                    lblFax: 'ෆැක්ස්:',
+                    footerHoursTitle: 'පැමිණීමේ වේලාවන්',
+                    footerHours: 'සතියේ දින 08:30 ~ 16:30 (ප්‍රධාන දොරටුව)',
+                    footerHoursNote: '※ පූර්ව වෙන්කිරීම, හැඳුනුම්පත සහ බලපත්‍රය අවශ්‍ය වේ.',
+                    purposes: [
+                        { value: '학부모 상담', label: 'දෙමාපිය උපදේශනය' },
+                        { value: '교직원 면담', label: 'කාර්ය මණ්ඩල හමුව' },
+                        { value: '행정 업무', label: 'පරිපාලන කටයුතු' },
+                        { value: '물품 전달', label: 'භාණ්ඩ භාරදීම' },
+                        { value: '기타', label: 'වෙනත්' }
+                    ],
+                    steps: [
+                        { n: '1', t: 'පූර්ව වෙන්කිරීම (අනිවාර්යයි)', d: 'දිනය, වේලාව, අරමුණ සහ විස්තර කල්තියා වෙන්කරන්න.' },
+                        { n: '2', t: 'ආරක්ෂක කාර්යාලය සහ හැඳුනුම්පත', d: 'ප්‍රධාන දොරටුවේදී ලියාපදිංචි වී හැඳුනුම්පත පෙන්වන්න.' },
+                        { n: '3', t: 'බලපත්‍රය ලබා ගැනීම සහ පැළඳීම', d: 'පාසල තුළ සිටින තාක් බලපත්‍රය පැහැදිලිව පළඳින්න.' },
+                        { n: '4', t: 'මඟපෙන්වූ ස්ථානයට යාම', d: 'අනුමත අරමුණට අදාළ ස්ථානයේ පමණක් කටයුතු කරන්න.' },
+                        { n: '5', t: 'බලපත්‍රය භාරදීම සහ හැඳුනුම්පත ලබා ගැනීම', d: 'බලපත්‍රය භාර දී හැඳුනුම්පත රැගෙන පිටව යන්න.' }
+                    ],
+                    faqs: [
+                        { q: 'Q1. දරුවාට භාණ්ඩ භාර දෙන්නේ කෙසේද?', a: 'ගොඩනැගිලි තුළට නොගොස් නම සහ පන්තිය සඳහන් භාණ්ඩ ප්‍රධාන දොරටුවේ භාර දෙන්න.' },
+                        { q: 'Q2. දරුවා රැගෙන යාමට සහ ගෙන ඒමට සුදුසු ස්ථානය කුමක්ද?', a: 'පාසල් ආරම්භක සහ අවසන් වේලාවන්හිදී පාසල් දොරටුවෙන් පිටත සිට කටයුතු කරන්න.' },
+                        { q: 'Q3. අරමුණ ලැයිස්තුවේ නොමැති නම් කුමක් කළ යුතුද?', a: '"වෙනත්" තෝරා දිනය, විනාඩි 30 වේලාව සහ දුරකථන අංකය නිවැරදිව ඇතුළත් කරන්න.' },
+                        { q: 'Q4. බාහිර වාහන සහ ක්‍රීඩා පිටිය පිළිබඳ නීති මොනවාද?', a: 'බාහිර වාහන සීමා කර ඇති අතර ක්‍රීඩා පිටිය විවෘත වේලාවන්හි පමණක් විවෘතය.' },
+                        { q: 'Q5. හදිසි අවස්ථාවකදී කුමක් කළ යුතුද?', a: 'පළමුව පාසලට (062-950-7655) හෝ පන්ති භාර ගුරුතුමාට දන්වා දොරටුවෙන් පරීක්ෂා කරන්න.' }
+                    ],
+                    statusMap: {
+                        PENDING: 'අනුමැතිය බලාපොරොත්තුවෙන්',
+                        APPROVED: 'අනුමතයි',
+                        REJECTED: 'ප්‍රතික්ෂේපයි',
+                        CANCELLED: 'අවලංගුයි'
+                    },
+                    statusDescMap: {
+                        PENDING: 'පාසල් කාර්ය මණ්ඩලය විසින් පරීක්ෂා කරමින් පවතී.',
+                        APPROVED: 'ඔබගේ පැමිණීම අනුමත කර ඇත. හැඳුනුම්පත සමඟ ප්‍රධාන දොරටුවට පැමිණෙන්න.',
+                        REJECTED: 'ඉල්ලීම ප්‍රතික්ෂේප විය. පාසල අමතන්න හෝ වේලාව වෙනස් කරන්න.',
+                        CANCELLED: 'මෙම වෙන්කිරීම අවලංගු කර ඇත.'
+                    }
+                },
+                th: {
+                    pageTitle: 'โรงเรียนวอลกอก | คู่มือการเข้าเยี่ยมโรงเรียนอย่างปลอดภัย',
+                    brandSchool: 'โรงเรียนวอลกอก',
+                    brandSub: 'คู่มือการเข้าเยี่ยมโรงเรียนอย่างปลอดภัย',
+                    navPolicy: 'นโยบาย',
+                    navSteps: '5 ขั้นตอน',
+                    navPortal: 'จอง · ตรวจสอบ · อนุมัติ',
+                    navFaq: 'คำถามที่พบบ่อย',
+                    heroBadge: 'อัปเดต ธ.ค. 2026 · แนวทางควบคุมการเข้าออกโรงเรียน',
+                    heroTitle: 'เยี่ยมโรงเรียนวอลกอกอย่างปลอดภัย,<br class="hidden sm:inline">ร่วมมือกันด้วยการ<span class="text-primary">จองล่วงหน้า</span>',
+                    heroDesc: 'ตามแนวทางการควบคุมผู้มาติดต่อ ผู้ปกครองและผู้มาเยือนต้องจองล่วงหน้าและติดต่อที่ป้อมยามประตูหน้า',
+                    ctaReserve: 'จองเข้าเยี่ยมล่วงหน้า',
+                    ctaLookup: 'ค้นหาด้วยเบอร์โทร',
+                    policyTitle: 'การเปลี่ยนแปลงสำคัญ ธันวาคม 2026',
+                    policyDesc: 'ปรับปรุงขั้นตอนการเข้าเยี่ยมเพื่อความปลอดภัยในสถานศึกษา',
+                    p1Title: 'บังคับจองล่วงหน้า',
+                    p1Desc: 'ผู้มาติดต่อภายนอกรวมถึงผู้ปกครองต้องจองล่วงหน้า หากไม่ได้จองอาจถูกจำกัดการเข้า',
+                    p2Title: 'ตรวจบัตรประชาชนและบัตรผู้มาติดต่อ',
+                    p2Desc: 'ยืนยันตัวตนที่ป้อมยามประตูหน้าและสวมบัตรผู้มาติดต่อตลอดเวลาที่อยู่ในโรงเรียน',
+                    p3Title: 'เข้าทางประตูหน้าและเส้นทางที่กำหนด',
+                    p3Desc: 'เข้าออกทางประตูหน้าและอยู่ในพื้นที่ที่ได้รับแจ้งตามวัตถุประสงค์',
+                    stepsTitle: 'ขั้นตอนการเข้าเยี่ยมโรงเรียน 5 ขั้นตอน',
+                    stepsDesc: 'ปฏิบัติตาม 5 ขั้นตอนและตรวจสอบรายการก่อนมาถึง',
+                    chkTitle: 'รายการตรวจสอบก่อนเข้าเยี่ยม',
+                    chk1: 'นำบัตรประจำตัวจริงมาด้วย',
+                    chk2: 'เตรียมหมายเลขการจอง',
+                    chk3: 'ติดต่อป้อมยามประตูหน้า',
+                    portalTitle: 'จองล่วงหน้า · ค้นหาเบอร์โทร · อนุมัติ',
+                    portalDesc: 'ส่งคำขอเข้าเยี่ยมหรือตรวจสอบสถานะการอนุมัติด้วยหมายเลขโทรศัพท์ของคุณเอง',
+                    tabReserve: '1. คู่มือและการจอง',
+                    tabLookup: '2. ค้นหาการจอง',
+                    tabAdmin: '3. หน้าอนุมัติผู้ดูแล',
+                    formHeading: 'แบบฟอร์มจองเข้าเยี่ยมล่วงหน้า',
+                    lblName: 'ชื่อผู้มาติดต่อ *',
+                    lblPhone: 'เบอร์โทรศัพท์มือถือ *',
+                    lblStudent: 'นักเรียน / ความสัมพันธ์ *',
+                    lblPurpose: 'วัตถุประสงค์การมาติดต่อ *',
+                    lblDate: 'วันที่เข้าเยี่ยม *',
+                    lblTime: 'เวลาเข้าเยี่ยม (ทุก 30 นาที) *',
+                    purposePlaceholder: 'เลือกวัตถุประสงค์',
+                    timePlaceholder: 'เลือกเวลา',
+                    btnSubmitReserve: 'ส่งคำขอและรับบัตรยืนยัน',
+                    passTitle: 'บัตรยืนยันการจองเข้าเยี่ยม',
+                    passSchoolSub: 'ห้องความปลอดภัย โรงเรียนวอลกอก',
+                    passNotice: 'โปรดแสดงบัตรนี้และบัตรประจำตัวจริงที่ป้อมยามประตูหน้า',
+                    lookupHeading: 'ค้นหาการจองด้วยหมายเลขโทรศัพท์มือถือ',
+                    lookupSub: 'เพื่อความเป็นส่วนตัว ระบบจะแสดงเฉพาะรายการที่ตรงกับเบอร์โทรที่คุณกรอกและสถานะการอนุมัติ',
+                    btnSearch: 'ค้นหาการจองของฉัน',
+                    btnClear: 'ล้างข้อมูล',
+                    adminLockTitle: 'ยืนยันตัวตนผู้ดูแลระบบ',
+                    adminLockDesc: 'กรอกรหัสผ่านผู้ดูแลระบบเพื่อเข้าสู่หน้าอนุมัติ',
+                    btnUnlockAdmin: 'เปิดหน้าผู้ดูแลระบบ',
+                    adminHeading: 'แผงอนุมัติคำขอเข้าเยี่ยม',
+                    adminSub: 'อนุมัติหรือปฏิเสธคำขอเข้าเยี่ยม และตั้งค่า/เปลี่ยนรหัสผ่านผู้ดูแล',
+                    btnOpenPinChange: 'ตั้งค่า/เปลี่ยนรหัสผ่าน',
+                    btnLockAdmin: 'ล็อกหน้าจอ',
+                    pinChangeHeading: 'ตั้งค่า / เปลี่ยนรหัสผ่านผู้ดูแลระบบ',
+                    lblCurrentPin: 'รหัสผ่านปัจจุบัน',
+                    lblNewPin: 'รหัสผ่านใหม่ (อย่างน้อย 4 ตัว)',
+                    btnSavePin: 'บันทึกรหัสผ่านใหม่',
+                    faqTitle: 'ความร่วมมือและคำถามที่พบบ่อย',
+                    footerSchool: 'โรงเรียนวอลกอก',
+                    footerAddress: '95 Wolgoksanjeong-ro, Gwangsan-gu, Gwangju',
+                    footerTagline: 'ร่วมสร้างสภาพแวดล้อมทางการศึกษาที่ปลอดภัยและน่าเชื่อถือ',
+                    footerContactTitle: 'เบอร์ติดต่อสำคัญ',
+                    lblOfficeMain: 'สำนักงานหลัก:',
+                    lblOfficeAdmin: 'ฝ่ายบริหาร:',
+                    lblFax: 'แฟกซ์:',
+                    footerHoursTitle: 'เวลาเข้าเยี่ยม',
+                    footerHours: 'วันทำการ 08:30 ~ 16:30 (ผ่านป้อมยามประตูหน้า)',
+                    footerHoursNote: '※ ต้องจองล่วงหน้า ตรวจบัตร และสวมบัตรผู้มาติดต่อ',
+                    purposes: [
+                        { value: '학부모 상담', label: 'ปรึกษาผู้ปกครอง' },
+                        { value: '교직원 면담', label: 'พบครูและบุคลากร' },
+                        { value: '행정 업무', label: 'ติดต่อธุรการ' },
+                        { value: '물품 전달', label: 'ฝากส่งสิ่งของ' },
+                        { value: '기타', label: 'อื่นๆ' }
+                    ],
+                    steps: [
+                        { n: '1', t: 'จองล่วงหน้า (จำเป็น)', d: 'จองวัน เวลา วัตถุประสงค์ และข้อมูลติดต่อล่วงหน้า' },
+                        { n: '2', t: 'ป้อมยามและตรวจบัตร', d: 'ติดต่อป้อมยามประตูหน้า ลงทะเบียน และแสดงบัตรประจำตัว' },
+                        { n: '3', t: 'รับและสวมบัตรผู้มาติดต่อ', d: 'สวมบัตรผู้มาติดต่อให้เห็นชัดเจนตลอดเวลาที่อยู่ในโรงเรียน' },
+                        { n: '4', t: 'ไปยังพื้นที่ที่ได้รับแจ้ง', d: 'ไปเฉพาะพื้นที่ที่ได้รับแจ้งตามวัตถุประสงค์ที่อนุมัติ' },
+                        { n: '5', t: 'คืนบัตรและรับบัตรคืน', d: 'คืนบัตรที่ป้อมยาม รับบัตรประจำตัวคืน แล้วออกนอกโรงเรียน' }
+                    ],
+                    faqs: [
+                        { q: 'Q1. ฝากอุปกรณ์หรือสิ่งของให้บุตรหลานทำอย่างไร?', a: 'ไม่ต้องเดินเข้าอาคารเรียน ให้เขียนชื่อ ชั้น ห้อง แล้วฝากไว้ที่ป้อมยามประตูหน้า' },
+                        { q: 'Q2. รับ-ส่งบุตรหลานได้ที่จุดใด?', a: 'ช่วงเช้าและเลิกเรียนไม่อนุญาตให้บุคคลภายนอกเข้าด้านใน โปรดรับ-ส่งด้านนอกประตูโรงเรียน' },
+                        { q: 'Q3. หากวัตถุประสงค์ไม่อยู่ในรายการควรทำอย่างไร?', a: 'เลือก "อื่นๆ" แล้วกรอกวันที่ ช่วงเวลา 30 นาที และเบอร์โทรศัพท์ให้ครบถ้วน' },
+                        { q: 'Q4. รถภายนอกและการใช้สนามกีฬาเป็นอย่างไร?', a: 'จำกัดการนำรถภายนอกเข้า และสนามกีฬาเปิดตามเวลาที่กำหนด' },
+                        { q: 'Q5. กรณีฉุกเฉินที่ต้องมาโดยไม่ได้จองล่วงหน้า?', a: 'โทรติดต่อโรงเรียน (062-950-7655) หรือครูประจำชั้นก่อน แล้วให้เจ้าหน้าที่ป้อมยามตรวจสอบ' }
+                    ],
+                    statusMap: {
+                        PENDING: 'รออนุมัติ',
+                        APPROVED: 'อนุมัติแล้ว',
+                        REJECTED: 'ไม่อนุมัติ',
+                        CANCELLED: 'ยกเลิกแล้ว'
+                    },
+                    statusDescMap: {
+                        PENDING: 'อยู่ระหว่างการพิจารณาอนุมัติจากเจ้าหน้าที่โรงเรียน',
+                        APPROVED: 'คำขอได้รับการอนุมัติแล้ว โปรดนำบัตรประจำตัวมาที่ป้อมยามประตูหน้า',
+                        REJECTED: 'คำขอเข้าเยี่ยมไม่ได้รับการอนุมัติ โปรดติดต่อโรงเรียนหรือเปลี่ยนเวลา',
+                        CANCELLED: 'การจองนี้ถูกยกเลิกแล้ว'
+                    }
+                },
+                ja: {
+                    pageTitle: 'ウォルゴク中学校 | 安全な学校訪問案内',
+                    brandSchool: 'ウォルゴク中学校',
+                    brandSub: '安全な学校訪問案内',
+                    navPolicy: '方針案内',
+                    navSteps: '訪問手順',
+                    navPortal: '予約・照会・承認',
+                    navFaq: 'FAQ',
+                    heroBadge: '2026年12月改定 · 学校出入り管理指針反映',
+                    heroTitle: 'ウォルゴク中学校の安全な訪問、<br class="hidden sm:inline"><span class="text-primary">事前予約</span>で一緒に守りましょう。',
+                    heroDesc: '出入り管理指針に基づき、保護者様および来校者は事前予約のうえ正門守衛室を経由してご来校ください。',
+                    ctaReserve: '事前訪問予約をする',
+                    ctaLookup: '電話番号で予約照会',
+                    policyTitle: '2026年12月 主な変更点',
+                    policyDesc: '校内の安全を守るため、来校手順が整理されました。',
+                    p1Title: '事前予約の義務化',
+                    p1Desc: '保護者様を含む外部来校者は事前予約が必要で、予約なしの場合は制限されます。',
+                    p2Title: '本人確認と一日訪問証',
+                    p2Desc: '正門守衛室で身分証確認・記入のうえ、一日訪問証を着用してください。',
+                    p3Title: '正門利用と案内動線の遵守',
+                    p3Desc: '正門から出入りし、目的に応じて案内された区域のみをご利用ください。',
+                    stepsTitle: '標準学校訪問手順（5ステップ）',
+                    stepsDesc: '5つの手順に沿ってご来校いただき、事前チェックリストをご確認ください。',
+                    chkTitle: '来校前チェックリスト',
+                    chk1: '実物身分証の持参',
+                    chk2: '予約番号・確認証の準備',
+                    chk3: '正門守衛室の経由',
+                    portalTitle: '事前予約 · 本人予約照会 · 管理者承認',
+                    portalDesc: '事前予約の申請や、ご自身の携帯電話番号での承認状況照会ができます。',
+                    tabReserve: '1. 訪問案内・事前予約',
+                    tabLookup: '2. 事前予約照会',
+                    tabAdmin: '3. 管理者承認画面',
+                    formHeading: '事前訪問予約申請',
+                    lblName: '来校者氏名 *',
+                    lblPhone: '携帯電話番号 *',
+                    lblStudent: '生徒 / 続柄 *',
+                    lblPurpose: '訪問目的 *',
+                    lblDate: '訪問日 *',
+                    lblTime: '訪問時間（30分単位） *',
+                    purposePlaceholder: '選択してください',
+                    timePlaceholder: '時間選択',
+                    btnSubmitReserve: '予約申請して確認証を発行',
+                    passTitle: 'モバイル訪問予約確認証',
+                    passSchoolSub: 'ウォルゴク中学校 学生安全保護室',
+                    passNotice: '正門守衛室で本確認証と実物身分証をご提示ください。',
+                    lookupHeading: '携帯電話番号による事前予約照会',
+                    lookupSub: '個人情報保護のため、入力された携帯電話番号と一致する予約と承認状況のみ表示されます。',
+                    btnSearch: '自分の予約を照会',
+                    btnClear: '入力クリア',
+                    adminLockTitle: '管理者認証',
+                    adminLockDesc: '承認画面に入るには管理者暗証番号を入力してください。',
+                    btnUnlockAdmin: '管理者画面を開く',
+                    adminHeading: '訪問申請 管理者承認コンソール',
+                    adminSub: '訪問予約の承認・却下および管理者暗証番号の設定・変更ができます。',
+                    btnOpenPinChange: '暗証番号の設定/変更',
+                    btnLockAdmin: '画面ロック',
+                    pinChangeHeading: '管理者暗証番号の設定 / 変更',
+                    lblCurrentPin: '現在の暗証番号',
+                    lblNewPin: '新しい暗証番号（4文字以上）',
+                    btnSavePin: '新しい暗証番号を保存',
+                    faqTitle: 'ご協力のお願い＆よくある質問',
+                    footerSchool: 'ウォルゴク中学校',
+                    footerAddress: '95 Wolgoksanjeong-ro, Gwangsan-gu, Gwangju',
+                    footerTagline: '安全で信頼できる教育環境を共につくります。',
+                    footerContactTitle: '連絡先',
+                    lblOfficeMain: '代表電話（教務室）:',
+                    lblOfficeAdmin: '行政室:',
+                    lblFax: 'FAX:',
+                    footerHoursTitle: '出入り案内',
+                    footerHours: '平日 08:30 ~ 16:30（正門守衛室経由）',
+                    footerHoursNote: '※ 事前予約・身分証確認・訪問証着用が必要です。',
+                    purposes: [
+                        { value: '학부모 상담', label: '保護者相談' },
+                        { value: '교직원 면담', label: '教職員面談' },
+                        { value: '행정 업무', label: '行政業務' },
+                        { value: '물품 전달', label: '物品受け渡し' },
+                        { value: '기타', label: 'その他' }
+                    ],
+                    steps: [
+                        { n: '1', t: '事前予約（必須）', d: '日時・目的・連絡先を事前に予約します。' },
+                        { n: '2', t: '守衛室経由・本人確認', d: '正門守衛室で予約を確認し、記入と身分証提示を行います。' },
+                        { n: '3', t: '一日訪問証の発行・着用', d: '校内滞在中は一日訪問証を見える位置に着用します。' },
+                        { n: '4', t: '案内区域での用件処理', d: '案内に従い、目的に合った区域のみで用件を済ませます。' },
+                        { n: '5', t: '訪問証返却・身分証回収', d: '終了後、守衛室で訪問証を返却し身分証を受け取って退校します。' }
+                    ],
+                    faqs: [
+                        { q: 'Q1. 忘れ物や物品を生徒に渡したい場合は？', a: '校舎へ直接入らず、学年・組・氏名を書いて正門守衛室へお預けください。' },
+                        { q: 'Q2. 登下校時の送迎はどこで行いますか？', a: '登下校時間帯も校内立ち入りが制限されるため、校門の外で送迎をお願いします。' },
+                        { q: 'Q3. 該当する目的がない場合はどう選びますか？', a: '訪問目的で「その他」を選び、日付・30分枠・電話番号を入力してください。' },
+                        { q: 'Q4. 外部車両の進入や運動場利用はどうなりますか？', a: '外部車両は原則制限され、運動場は開放時間外の利用が制限されます。' },
+                        { q: 'Q5. 緊急で予約なく訪問する必要がある場合は？', a: 'まず代表電話（062-950-7655）または担任へ連絡のうえ、守衛室で確認を受けてください。' }
+                    ],
+                    statusMap: {
+                        PENDING: '承認待ち',
+                        APPROVED: '承認済み',
+                        REJECTED: '却下',
+                        CANCELLED: 'キャンセル済み'
+                    },
+                    statusDescMap: {
+                        PENDING: '学校職員による承認確認中です。',
+                        APPROVED: '訪問が承認されました。身分証をお持ちのうえ正門守衛室へお越しください。',
+                        REJECTED: '訪問申請が却下されました。学校へお問い合わせいただくか日程を調整してください。',
+                        CANCELLED: 'この予約はキャンセルされています。'
+                    }
+                },
+                en: {
+                    pageTitle: 'Wolgok Middle School | Safe School Visit Guide',
+                    brandSchool: 'Wolgok Middle School',
+                    brandSub: 'Safe School Visit Guide',
+                    navPolicy: 'Policy',
+                    navSteps: '5-Step Guide',
+                    navPortal: 'Book · Lookup · Admin',
+                    navFaq: 'FAQ',
+                    heroBadge: 'Updated Dec 2026 · School Access Control Guidelines',
+                    heroTitle: 'Safe Visits at Wolgok Middle School,<br class="hidden sm:inline">Starting with <span class="text-primary">Advance Booking</span>.',
+                    heroDesc: 'Under strengthened visitor guidelines, parents and visitors must book in advance and check in at the main gate guard office.',
+                    ctaReserve: 'Book a Visit',
+                    ctaLookup: 'Lookup by Phone',
+                    policyTitle: 'Key Policy Changes (Dec 2026)',
+                    policyDesc: 'Visit procedures are organized to keep students and visitors safe.',
+                    p1Title: 'Advance Booking Required',
+                    p1Desc: 'Prior reservation is required for visitors including parents; unbooked entry is restricted.',
+                    p2Title: 'ID Check & Visitor Pass',
+                    p2Desc: 'Verify ID at the main gate guard office and wear the issued daily visitor pass on campus.',
+                    p3Title: 'Main Gate & Guided Route',
+                    p3Desc: 'Enter through the main gate and stay within the area guided for your visit purpose.',
+                    stepsTitle: 'Standard 5-Step Visit Procedure',
+                    stepsDesc: 'Follow these 5 steps and check the pre-visit checklist.',
+                    chkTitle: 'Pre-Visit Checklist',
+                    chk1: 'Bring physical ID',
+                    chk2: 'Have reservation number ready',
+                    chk3: 'Check in at main gate guard office',
+                    portalTitle: 'Booking · Phone Lookup · Admin Approval',
+                    portalDesc: 'Submit a visit request or look up approval status with your own mobile number.',
+                    tabReserve: '1. Guide & Booking',
+                    tabLookup: '2. Booking Lookup',
+                    tabAdmin: '3. Admin Approval',
+                    formHeading: 'Advance Visit Reservation',
+                    lblName: 'Visitor Name *',
+                    lblPhone: 'Mobile Phone *',
+                    lblStudent: 'Student / Relation *',
+                    lblPurpose: 'Visit Purpose *',
+                    lblDate: 'Visit Date *',
+                    lblTime: 'Visit Time (30-min) *',
+                    purposePlaceholder: 'Select purpose',
+                    timePlaceholder: 'Select time',
+                    btnSubmitReserve: 'Submit & Issue Mobile Pass',
+                    passTitle: 'Mobile Visit Pass',
+                    passSchoolSub: 'Wolgok Middle School Safety Office',
+                    passNotice: 'Present this pass and your physical ID at the main gate guard office.',
+                    lookupHeading: 'Lookup Reservation by Mobile Phone',
+                    lookupSub: 'For privacy, only reservations matching your entered mobile number are shown along with approval status.',
+                    btnSearch: 'Lookup My Booking',
+                    btnClear: 'Clear',
+                    adminLockTitle: 'Admin Authentication',
+                    adminLockDesc: 'Enter the admin password to access the approval screen.',
+                    btnUnlockAdmin: 'Unlock Admin Screen',
+                    adminHeading: 'Visit Approval Console',
+                    adminSub: 'Approve or reject visit requests and set/change the admin password.',
+                    btnOpenPinChange: 'Set / Change Password',
+                    btnLockAdmin: 'Lock Screen',
+                    pinChangeHeading: 'Set / Change Admin Password',
+                    lblCurrentPin: 'Current Password',
+                    lblNewPin: 'New Password (4+ chars)',
+                    btnSavePin: 'Save Password',
+                    faqTitle: 'Cooperation & Frequently Asked Questions',
+                    footerSchool: 'Wolgok Middle School',
+                    footerAddress: '95 Wolgoksanjeong-ro, Gwangsan-gu, Gwangju',
+                    footerTagline: 'Building a safe and trusted school environment together.',
+                    footerContactTitle: 'Contact Numbers',
+                    lblOfficeMain: 'Main Office:',
+                    lblOfficeAdmin: 'Admin Office:',
+                    lblFax: 'Fax:',
+                    footerHoursTitle: 'Visiting Hours',
+                    footerHours: 'Weekdays 08:30 ~ 16:30 (Main Gate Guard Office)',
+                    footerHoursNote: '※ Advance reservation, ID verification, and visitor pass required.',
+                    purposes: [
+                        { value: '학부모 상담', label: 'Parent Consultation' },
+                        { value: '교직원 면담', label: 'Staff Meeting' },
+                        { value: '행정 업무', label: 'Administrative Task' },
+                        { value: '물품 전달', label: 'Item Drop-off' },
+                        { value: '기타', label: 'Other' }
+                    ],
+                    steps: [
+                        { n: '1', t: 'Advance Reservation (Required)', d: 'Book date, time, purpose, and contact details in advance.' },
+                        { n: '2', t: 'Guard Office & ID Check', d: 'Visit the main gate guard office, log your visit, and present your ID.' },
+                        { n: '3', t: 'Issue & Wear Visitor Pass', d: 'Wear the issued daily visitor pass visibly while on campus.' },
+                        { n: '4', t: 'Follow Guided Area', d: 'Proceed only to the area guided for your approved purpose.' },
+                        { n: '5', t: 'Return Pass & Retrieve ID', d: 'Return the pass at the guard office, collect your ID, and exit.' }
+                    ],
+                    faqs: [
+                        { q: 'Q1. How do I drop off supplies or items for my child?', a: 'Do not enter school buildings directly; leave labeled items at the main gate guard office.' },
+                        { q: 'Q2. Where should I drop off or pick up my child?', a: 'Please drop off and pick up outside the school gate during arrival and dismissal hours.' },
+                        { q: 'Q3. What if my purpose is not listed?', a: 'Select "Other" and enter your exact date, 30-minute time slot, and mobile number.' },
+                        { q: 'Q4. What about outside vehicles and playground access?', a: 'Outside vehicles are restricted, and playground access follows designated open hours.' },
+                        { q: 'Q5. What if there is an urgent unscheduled visit?', a: 'Call the main office (062-950-7655) or homeroom teacher first, then check in at the guard office.' }
+                    ],
+                    statusMap: {
+                        PENDING: 'Pending Approval',
+                        APPROVED: 'Approved',
+                        REJECTED: 'Rejected',
+                        CANCELLED: 'Cancelled'
+                    },
+                    statusDescMap: {
+                        PENDING: 'Waiting for school staff approval.',
+                        APPROVED: 'Your visit is approved. Bring your ID to the main gate guard office.',
+                        REJECTED: 'Your visit request was rejected. Please contact the school or reschedule.',
+                        CANCELLED: 'This reservation has been cancelled.'
+                    }
+                }
+            };
+
+            const todayStr = new Date().toISOString().split('T')[0];
+
+            // 초기 샘플 예약 데이터
+            let bookings = [
+                {
+                    id: 'WG-2026-1001',
+                    visitorName: '김은지',
+                    phone: '010-2345-6789',
+                    studentRelation: '1학년 2반 김도윤 / 모',
+                    purpose: '학부모 상담',
+                    date: todayStr,
+                    time: '10:00',
+                    status: 'PENDING'
+                },
+                {
+                    id: 'WG-2026-1002',
+                    visitorName: '이현우',
+                    phone: '010-8765-4321',
+                    studentRelation: '3학년 1반 이서준 / 부',
+                    purpose: '행정 업무',
+                    date: todayStr,
+                    time: '14:30',
+                    status: 'APPROVED'
+                },
+                {
+                    id: 'WG-2026-1003',
+                    visitorName: '박서연',
+                    phone: '010-3910-8821',
+                    studentRelation: '2학년 4반 박지민 / 모',
+                    purpose: '교직원 면담',
+                    date: todayStr,
+                    time: '15:30',
+                    status: 'REJECTED'
+                }
+            ];
+
+            // 관리자 암호 및 인증 상태
+            let adminPassword = '1234';
+            let isAdminAuthenticated = false;
+            let currentLang = 'ko';
+            let activeTab = 'reserve';
+            let selectedPassId = bookings[0].id;
+            let adminFilter = 'ALL';
+
+            const toastEl = document.getElementById('toast');
+            function showToast(msg) {
+                toastEl.textContent = msg;
+                toastEl.classList.remove('opacity-0');
+                setTimeout(() => toastEl.classList.add('opacity-0'), 2400);
+            }
+
+            // 승인 여부 배지 스타일
+            function getStatusBadgeClass(status) {
+                if (status === 'APPROVED') return 'bg-emerald-100 text-emerald-800 border border-emerald-200';
+                if (status === 'REJECTED') return 'bg-red-100 text-red-800 border border-red-200';
+                if (status === 'CANCELLED') return 'bg-slate-200 text-slate-700 border border-slate-300';
+                return 'bg-amber-100 text-amber-800 border border-amber-200';
+            }
+
+            // 1번 드롭다운: 방문 목적 셀렉트 옵션 채우기
+            function renderPurposeOptions() {
+                const dict = I18N[currentLang] || I18N.ko;
+                const purposeSelect = document.getElementById('visitPurpose');
+                const prevVal = purposeSelect.value;
+                purposeSelect.innerHTML =
+                    `<option value="">${dict.purposePlaceholder}</option>` +
+                    dict.purposes.map(p => `<option value="${p.value}">${p.label}</option>`).join('');
+                if (dict.purposes.some(p => p.value === prevVal)) {
+                    purposeSelect.value = prevVal;
+                }
+            }
+
+            // 2번 드롭다운: 방문 시간(08:30 ~ 16:30, 30분 단위) 옵션 채우기
+            function renderTimeOptions() {
+                const dict = I18N[currentLang] || I18N.ko;
+                const visitTimeSelect = document.getElementById('visitTime');
+                const prevVal = visitTimeSelect.value;
+                visitTimeSelect.innerHTML =
+                    `<option value="">${dict.timePlaceholder}</option>` +
+                    TIME_SLOTS_30MIN.map(t => `<option value="${t}">${t}</option>`).join('');
+                if (TIME_SLOTS_30MIN.includes(prevVal)) {
+                    visitTimeSelect.value = prevVal;
+                }
+            }
+
+            // 방문 목적 표시 라벨 변환
+            function getPurposeLabel(purposeValue) {
+                const dict = I18N[currentLang] || I18N.ko;
+                const found = dict.purposes.find(p => p.value === purposeValue);
+                return found ? found.label : purposeValue;
+            }
+
+            // 다국어 적용
+            function applyLanguage(lang) {
+                currentLang = I18N[lang] ? lang : 'ko';
+                const dict = I18N[currentLang];
+                document.documentElement.lang = currentLang;
+                document.getElementById('pageTitle').textContent = dict.pageTitle;
+                document.getElementById('brandSchoolName').textContent = dict.brandSchool;
+                document.getElementById('brandSubTitle').textContent = dict.brandSub;
+                document.getElementById('heroTitle').innerHTML = dict.heroTitle;
+
+                const langSelect = document.getElementById('languageSelect');
+                if (langSelect && langSelect.value !== currentLang) {
+                    langSelect.value = currentLang;
+                }
+
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (dict[key] !== undefined) {
+                        el.textContent = dict[key];
+                    }
                 });
-            });
 
-            // 2. 5단계 방문 절차 카드 인터랙티브 하이라이트
-            const stepCards = document.querySelectorAll('.step-card');
-            stepCards.forEach(card => {
-                card.addEventListener('click', () => {
-                    stepCards.forEach(c => {
-                        c.classList.remove('border-2', 'border-primary');
-                        c.classList.add('border', 'border-slate-200');
-                        const badge = c.querySelector('.rounded-full');
-                        badge.classList.remove('bg-primary', 'text-white');
-                        badge.classList.add('bg-slate-100', 'text-slate-700');
+                renderPurposeOptions();
+                renderTimeOptions();
+                renderSteps();
+                renderFaq();
+                renderLatestPass();
+                renderPhoneLookup();
+                renderAdmin();
+            }
+
+            // 5단계 방문 절차 렌더링
+            function renderSteps() {
+                const dict = I18N[currentLang] || I18N.ko;
+                const stepsContainer = document.getElementById('stepsContainer');
+                stepsContainer.innerHTML = dict.steps.map((s, idx) => `
+                    <div class="step-card ${idx === 0 ? 'border-2 border-primary' : 'border border-slate-200'} bg-white rounded-2xl p-5 sm:p-6 shadow-xs cursor-pointer transition-all">
+                        <div class="flex items-start gap-4">
+                            <span class="step-num w-9 h-9 rounded-xl ${idx === 0 ? 'bg-primary text-white' : 'bg-slate-100 text-slate-700'} font-bold text-sm flex items-center justify-center flex-shrink-0">${s.n}</span>
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900">${s.t}</h3>
+                                <p class="text-sm text-slate-600 mt-1 leading-relaxed">${s.d}</p>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                stepsContainer.querySelectorAll('.step-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        stepsContainer.querySelectorAll('.step-card').forEach(c => {
+                            c.classList.remove('border-2', 'border-primary');
+                            c.classList.add('border', 'border-slate-200');
+                            const num = c.querySelector('.step-num');
+                            num.classList.remove('bg-primary', 'text-white');
+                            num.classList.add('bg-slate-100', 'text-slate-700');
+                        });
+                        card.classList.remove('border', 'border-slate-200');
+                        card.classList.add('border-2', 'border-primary');
+                        const activeNum = card.querySelector('.step-num');
+                        activeNum.classList.remove('bg-slate-100', 'text-slate-700');
+                        activeNum.classList.add('bg-primary', 'text-white');
                     });
+                });
+            }
 
-                    card.classList.remove('border', 'border-slate-200');
-                    card.classList.add('border-2', 'border-primary');
-                    const activeBadge = card.querySelector('.rounded-full');
-                    activeBadge.classList.remove('bg-slate-100', 'text-slate-700');
-                    activeBadge.classList.add('bg-primary', 'text-white');
+            // FAQ 아코디언 렌더링
+            function renderFaq() {
+                const dict = I18N[currentLang] || I18N.ko;
+                const faqContainer = document.getElementById('faqAccordion');
+                faqContainer.innerHTML = dict.faqs.map((item, idx) => `
+                    <div class="accordion-item ${idx === 0 ? 'active' : ''} bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                        <button type="button" class="accordion-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 focus:outline-none">
+                            <span class="text-sm sm:text-base font-bold text-slate-900">${item.q}</span>
+                            <svg class="accordion-icon w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3.5">${item.a}</div>
+                        </div>
+                    </div>
+                `).join('');
+
+                faqContainer.querySelectorAll('.accordion-trigger').forEach(trigger => {
+                    trigger.addEventListener('click', () => {
+                        const parent = trigger.parentElement;
+                        const wasActive = parent.classList.contains('active');
+                        faqContainer.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+                        if (!wasActive) parent.classList.add('active');
+                    });
+                });
+            }
+
+            // 탭 전환 함수
+            function switchTab(tabName) {
+                activeTab = tabName;
+                document.querySelectorAll('.portal-tab').forEach(btn => {
+                    const isMatch = btn.getAttribute('data-tab') === tabName;
+                    btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+                    btn.className = isMatch
+                        ? 'portal-tab py-3.5 px-4 rounded-xl text-sm sm:text-base font-bold bg-primary text-white shadow-sm transition-all flex items-center justify-center gap-2'
+                        : 'portal-tab py-3.5 px-4 rounded-xl text-sm sm:text-base font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-2';
+                });
+
+                document.querySelectorAll('.tab-panel').forEach(panel => {
+                    panel.classList.toggle('hidden', panel.id !== `tabPanel-${tabName}`);
+                });
+
+                if (tabName === 'lookup') renderPhoneLookup();
+                if (tabName === 'admin') renderAdmin();
+            }
+
+            document.querySelectorAll('.portal-tab').forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+            });
+
+            document.querySelectorAll('[data-jump-tab]').forEach(link => {
+                link.addEventListener('click', () => {
+                    const targetTab = link.getAttribute('data-jump-tab');
+                    switchTab(targetTab);
                 });
             });
 
-            // 3. 날짜 입력 최소값을 오늘 날짜로 설정
-            const visitDateInput = document.getElementById('visitDate');
-            const today = new Date().toISOString().split('T')[0];
-            visitDateInput.setAttribute('min', today);
-            visitDateInput.value = today;
+            // 대기중 건수 배지 업데이트
+            function updatePendingBadge() {
+                const pendingCount = bookings.filter(b => b.status === 'PENDING').length;
+                const badgeEl = document.getElementById('pendingBadge');
+                if (badgeEl) badgeEl.textContent = String(pendingCount);
+            }
 
-            // 4. 온라인 사전 방문 예약 폼 처리 및 모의 예약증 발급
-            const visitForm = document.getElementById('visitForm');
-            const formContainer = document.getElementById('reservationFormContainer');
-            const passContainer = document.getElementById('reservationPassContainer');
-            const formErrorBanner = document.getElementById('formErrorBanner');
-            const formErrorText = document.getElementById('formErrorText');
+            // 모바일 예약 확인증 렌더링 (방문장소 제거, 승인 여부 표시)
+            function renderLatestPass() {
+                const dict = I18N[currentLang] || I18N.ko;
+                const booking = bookings.find(b => b.id === selectedPassId) || bookings[0];
+                const passIdEl = document.getElementById('passIdText');
+                const statusBadge = document.getElementById('passStatusBadge');
+                const detailListEl = document.getElementById('passDetailList');
+                if (!booking || !passIdEl || !statusBadge || !detailListEl) return;
 
-            visitForm.addEventListener('submit', (e) => {
+                passIdEl.textContent = booking.id;
+                statusBadge.textContent = dict.statusMap[booking.status];
+                statusBadge.className = `px-3 py-0.5 rounded-full text-xs font-bold ${getStatusBadgeClass(booking.status)}`;
+
+                detailListEl.innerHTML = `
+                    <div class="flex justify-between gap-2"><span class="text-slate-500">${dict.lblPurpose.replace(' *', '')}</span><span class="font-semibold text-slate-900">${getPurposeLabel(booking.purpose)}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-slate-500">${dict.lblDate.replace(' *', '')} / ${dict.lblTime.replace(' (30분 단위) *', '').replace(' *', '')}</span><span class="font-semibold text-primary">${booking.date} ${booking.time}</span></div>
+                `;
+            }
+
+            // 예약 신청 폼 제출
+            const visitDateEl = document.getElementById('visitDate');
+            visitDateEl.min = todayStr;
+            visitDateEl.value = todayStr;
+
+            document.getElementById('visitForm').addEventListener('submit', (e) => {
                 e.preventDefault();
-
                 const name = document.getElementById('visitorName').value.trim();
                 const phone = document.getElementById('visitorPhone').value.trim();
-                const student = document.getElementById('studentInfo').value.trim();
+                const student = document.getElementById('studentRelation').value.trim();
                 const purpose = document.getElementById('visitPurpose').value;
                 const date = document.getElementById('visitDate').value;
                 const time = document.getElementById('visitTime').value;
-                const staff = document.getElementById('staffName').value.trim();
+                const errorBanner = document.getElementById('formErrorBanner');
+                const errorText = document.getElementById('formErrorText');
 
-                if (!name || !phone || !student || !purpose || !date || !time || !staff) {
-                    formErrorText.textContent = '모든 필수 항목을 입력해 주세요.';
-                    formErrorBanner.classList.remove('hidden');
+                if (!name || normalizePhone(phone).length < 9 || !student || !purpose || !date || !time) {
+                    errorText.textContent = '필수 항목과 올바른 휴대폰 번호를 모두 입력해 주세요.';
+                    errorBanner.classList.remove('hidden');
+                    return;
+                }
+                errorBanner.classList.add('hidden');
+
+                const randCode = Math.floor(1000 + Math.random() * 9000);
+                const newBooking = {
+                    id: `WG-2026-${randCode}`,
+                    visitorName: name,
+                    phone,
+                    studentRelation: student,
+                    purpose,
+                    date,
+                    time,
+                    status: 'PENDING'
+                };
+
+                bookings.unshift(newBooking);
+                selectedPassId = newBooking.id;
+                updatePendingBadge();
+                renderLatestPass();
+                renderPhoneLookup();
+                renderAdmin();
+                document.getElementById('visitForm').reset();
+                visitDateEl.value = todayStr;
+                renderPurposeOptions();
+                renderTimeOptions();
+                showToast(`예약(${newBooking.id})이 등록되었습니다. (승인 대기)`);
+            });
+
+            // 탭 2: 본인 휴대폰 번호 전용 사전예약 조회 및 승인 여부 안내
+            function renderPhoneLookup() {
+                const dict = I18N[currentLang] || I18N.ko;
+                const lookupInput = document.getElementById('lookupPhoneInput');
+                const container = document.getElementById('lookupResults');
+                if (!lookupInput || !container) return;
+
+                const rawInput = lookupInput.value.trim();
+                const digits = normalizePhone(rawInput);
+
+                if (!digits) {
+                    container.innerHTML = `
+                        <div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-500 border border-slate-200">
+                            본인 휴대폰 번호를 입력한 뒤 <strong>조회</strong>를 눌러 주세요. (타인의 예약 내역은 표시되지 않습니다)
+                        </div>
+                    `;
                     return;
                 }
 
-                formErrorBanner.classList.add('hidden');
-
-                // 임시 예약번호 생성 (예: HS-2026-4821)
-                const randomNum = Math.floor(1000 + Math.random() * 9000);
-                const passNum = `HS-2026-${randomNum}`;
-
-                // 확인증 데이터 바인딩
-                document.getElementById('passNumber').textContent = passNum;
-                document.getElementById('passVisitor').textContent = `${name} (${phone})`;
-                document.getElementById('passStudent').textContent = student;
-                document.getElementById('passDateTime').textContent = `${date} / ${time}`;
-                document.getElementById('passPurpose').textContent = purpose;
-                document.getElementById('passStaff').textContent = staff;
-
-                // 화면 전환
-                formContainer.classList.add('hidden');
-                passContainer.classList.remove('hidden');
-                passContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            });
-
-            // 새로 예약하기 버튼
-            document.getElementById('resetFormBtn').addEventListener('click', () => {
-                visitForm.reset();
-                visitDateInput.value = today;
-                passContainer.classList.add('hidden');
-                formContainer.classList.remove('hidden');
-            });
-
-            // 예약번호 복사 기능 (iFrame 호환 execCommand 사용)
-            document.getElementById('copyPassNumBtn').addEventListener('click', () => {
-                const passNumText = document.getElementById('passNumber').textContent;
-                const tempInput = document.createElement('textarea');
-                tempInput.value = passNumText;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                try {
-                    document.execCommand('copy');
-                    showToast('예약번호가 클립보드에 복사되었습니다.');
-                } catch (err) {
-                    showToast('복사에 실패했습니다.');
+                const matched = bookings.filter(b => normalizePhone(b.phone) === digits);
+                if (matched.length === 0) {
+                    container.innerHTML = `
+                        <div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-600 border border-slate-200">
+                            입력하신 휴대폰 번호(<strong>${rawInput}</strong>)와 일치하는 사전예약 내역이 없습니다.
+                        </div>
+                    `;
+                    return;
                 }
-                document.body.removeChild(tempInput);
-            });
 
-            function showToast(message) {
-                const toast = document.getElementById('toast');
-                toast.textContent = message;
-                toast.classList.remove('opacity-0');
-                setTimeout(() => {
-                    toast.classList.add('opacity-0');
-                }, 2500);
+                container.innerHTML = matched.map(b => {
+                    const canCancel = b.status === 'PENDING' || b.status === 'APPROVED';
+                    return `
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                            <div class="space-y-1.5">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-sm font-bold text-primary">${b.id}</span>
+                                    <span class="px-3 py-0.5 rounded-full text-xs font-bold ${getStatusBadgeClass(b.status)}">
+                                        ${dict.statusMap[b.status]}
+                                    </span>
+                                </div>
+                                <p class="text-base font-bold text-slate-900">${b.visitorName} <span class="text-xs font-normal text-slate-500">(${b.phone}) · ${b.studentRelation}</span></p>
+                                <p class="text-sm text-slate-600">${b.date} ${b.time} · ${dict.lblPurpose.replace(' *', '')}: <strong>${getPurposeLabel(b.purpose)}</strong></p>
+                                <p class="text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">${dict.statusDescMap[b.status]}</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" data-view-pass="${b.id}" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-primary-light text-primary hover:bg-primary hover:text-white transition-colors">
+                                    확인증 보기
+                                </button>
+                                ${canCancel ? `
+                                    <button type="button" data-cancel-id="${b.id}" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-50 text-red-700 hover:bg-red-600 hover:text-white border border-red-200 transition-colors">
+                                        예약 취소
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                container.querySelectorAll('[data-view-pass]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        selectedPassId = btn.getAttribute('data-view-pass');
+                        renderLatestPass();
+                        switchTab('reserve');
+                        showToast(`${selectedPassId} 확인증을 불러왔습니다.`);
+                    });
+                });
+
+                container.querySelectorAll('[data-cancel-id]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const targetId = btn.getAttribute('data-cancel-id');
+                        const item = bookings.find(b => b.id === targetId);
+                        if (item) {
+                            item.status = 'CANCELLED';
+                            updatePendingBadge();
+                            renderPhoneLookup();
+                            renderAdmin();
+                            renderLatestPass();
+                            showToast(`${targetId} 예약이 취소되었습니다.`);
+                        }
+                    });
+                });
             }
 
-            // 5. FAQ 아코디언 토글
-            const accordionItems = document.querySelectorAll('.accordion-item');
-            accordionItems.forEach(item => {
-                const trigger = item.querySelector('.accordion-trigger');
-                trigger.addEventListener('click', () => {
-                    const isActive = item.classList.contains('active');
-                    // 다른 항목 닫기
-                    accordionItems.forEach(i => i.classList.remove('active'));
-                    // 현재 항목 토글
-                    if (!isActive) {
-                        item.classList.add('active');
+            const lookupSearchBtn = document.getElementById('lookupSearchBtn');
+            const lookupClearBtn = document.getElementById('lookupClearBtn');
+            const lookupPhoneInput = document.getElementById('lookupPhoneInput');
+            if (lookupSearchBtn) lookupSearchBtn.addEventListener('click', renderPhoneLookup);
+            if (lookupClearBtn) {
+                lookupClearBtn.addEventListener('click', () => {
+                    if (lookupPhoneInput) lookupPhoneInput.value = '';
+                    renderPhoneLookup();
+                });
+            }
+            if (lookupPhoneInput) {
+                lookupPhoneInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        renderPhoneLookup();
                     }
                 });
+            }
+
+            // 탭 3: 관리자 암호 인증 / 암호 설정 / 승인 화면 동기화
+            function syncAdminGateUI() {
+                const lockGate = document.getElementById('adminLockGate');
+                const consoleView = document.getElementById('adminConsoleView');
+                const pinHint = document.getElementById('currentDemoPinHint');
+                if (lockGate) lockGate.classList.toggle('hidden', isAdminAuthenticated);
+                if (consoleView) consoleView.classList.toggle('hidden', !isAdminAuthenticated);
+                if (pinHint) pinHint.textContent = adminPassword;
+            }
+
+            const adminUnlockForm = document.getElementById('adminUnlockForm');
+            if (adminUnlockForm) {
+                adminUnlockForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const pinInput = document.getElementById('adminPinInput');
+                    const errorEl = document.getElementById('adminPinError');
+                    if (pinInput && pinInput.value === adminPassword) {
+                        isAdminAuthenticated = true;
+                        pinInput.value = '';
+                        if (errorEl) errorEl.classList.add('hidden');
+                        syncAdminGateUI();
+                        renderAdmin();
+                        showToast('관리자 화면에 접속했습니다.');
+                    } else if (errorEl) {
+                        errorEl.textContent = '관리자 암호가 일치하지 않습니다.';
+                        errorEl.classList.remove('hidden');
+                    }
+                });
+            }
+
+            const lockAdminBtn = document.getElementById('lockAdminBtn');
+            if (lockAdminBtn) {
+                lockAdminBtn.addEventListener('click', () => {
+                    isAdminAuthenticated = false;
+                    const pinPanel = document.getElementById('pinChangePanel');
+                    if (pinPanel) pinPanel.classList.add('hidden');
+                    syncAdminGateUI();
+                    showToast('관리자 화면이 잠겼습니다.');
+                });
+            }
+
+            const togglePinChangeBtn = document.getElementById('togglePinChangeBtn');
+            if (togglePinChangeBtn) {
+                togglePinChangeBtn.addEventListener('click', () => {
+                    const pinPanel = document.getElementById('pinChangePanel');
+                    const pinMsg = document.getElementById('pinChangeMessage');
+                    if (pinPanel) pinPanel.classList.toggle('hidden');
+                    if (pinMsg) pinMsg.classList.add('hidden');
+                });
+            }
+
+            const pinChangeForm = document.getElementById('pinChangeForm');
+            if (pinChangeForm) {
+                pinChangeForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const currInput = document.getElementById('currentPinForChange');
+                    const nextInput = document.getElementById('newPinInput');
+                    const msgEl = document.getElementById('pinChangeMessage');
+                    const currPin = currInput ? currInput.value : '';
+                    const nextPin = nextInput ? nextInput.value.trim() : '';
+                    if (!msgEl) return;
+
+                    if (currPin !== adminPassword) {
+                        msgEl.textContent = '현재 관리자 암호가 올바르지 않습니다.';
+                        msgEl.className = 'mt-2.5 text-xs font-semibold text-red-600';
+                        msgEl.classList.remove('hidden');
+                        return;
+                    }
+                    if (nextPin.length < 4) {
+                        msgEl.textContent = '새 암호는 4자 이상 입력해 주세요.';
+                        msgEl.className = 'mt-2.5 text-xs font-semibold text-red-600';
+                        msgEl.classList.remove('hidden');
+                        return;
+                    }
+
+                    adminPassword = nextPin;
+                    if (currInput) currInput.value = '';
+                    if (nextInput) nextInput.value = '';
+                    const pinHint = document.getElementById('currentDemoPinHint');
+                    if (pinHint) pinHint.textContent = adminPassword;
+                    msgEl.textContent = '새 관리자 암호가 저장되었습니다.';
+                    msgEl.className = 'mt-2.5 text-xs font-semibold text-emerald-700';
+                    msgEl.classList.remove('hidden');
+                    showToast('관리자 암호가 변경되었습니다.');
+                });
+            }
+
+            function renderAdmin() {
+                if (!isAdminAuthenticated) return;
+                const dict = I18N[currentLang] || I18N.ko;
+                const list = bookings.filter(b => adminFilter === 'ALL' ? true : b.status === adminFilter);
+                const container = document.getElementById('adminList');
+                if (!container) return;
+
+                if (list.length === 0) {
+                    container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 border border-slate-200">해당 상태의 신청 내역이 없습니다.</div>`;
+                    return;
+                }
+
+                container.innerHTML = list.map(b => `
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-sm font-bold text-primary">${b.id}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${getStatusBadgeClass(b.status)}">${dict.statusMap[b.status]}</span>
+                            </div>
+                            <span class="text-xs text-slate-500">${b.date} · ${b.time}</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">
+                            <div><span class="text-slate-500">방문자:</span> <strong class="text-slate-900">${b.visitorName}</strong> (${b.phone})</div>
+                            <div><span class="text-slate-500">학생/관계:</span> <strong class="text-slate-900">${b.studentRelation}</strong></div>
+                            <div><span class="text-slate-500">방문 목적:</span> <strong class="text-slate-900">${getPurposeLabel(b.purpose)}</strong></div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                            <button type="button" data-admin-status="APPROVED" data-id="${b.id}" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">승인 완료</button>
+                            <button type="button" data-admin-status="REJECTED" data-id="${b.id}" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white transition-colors">반려</button>
+                            <button type="button" data-admin-status="PENDING" data-id="${b.id}" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 transition-colors">승인 대기로 변경</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                container.querySelectorAll('[data-admin-status]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = btn.getAttribute('data-id');
+                        const nextStatus = btn.getAttribute('data-admin-status');
+                        const item = bookings.find(b => b.id === id);
+                        if (!item) return;
+
+                        item.status = nextStatus;
+                        updatePendingBadge();
+                        renderAdmin();
+                        renderPhoneLookup();
+                        renderLatestPass();
+                        showToast(`${id} 상태가 '${dict.statusMap[nextStatus]}'(으)로 변경되었습니다.`);
+                    });
+                });
+            }
+
+            document.querySelectorAll('.admin-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    adminFilter = btn.getAttribute('data-filter');
+                    document.querySelectorAll('.admin-filter-btn').forEach(b => {
+                        const active = b.getAttribute('data-filter') === adminFilter;
+                        b.className = active
+                            ? 'admin-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white'
+                            : 'admin-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50';
+                    });
+                    renderAdmin();
+                });
             });
+
+            // 3번 드롭다운: 언어 선택 이벤트
+            const languageSelectEl = document.getElementById('languageSelect');
+            if (languageSelectEl) {
+                languageSelectEl.addEventListener('change', (e) => {
+                    applyLanguage(e.target.value);
+                });
+            }
+
+            // 모바일 메뉴 토글
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+                mobileMenu.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
+            }
+
+            // 초기 렌더링
+            syncAdminGateUI();
+            updatePendingBadge();
+            applyLanguage('ko');
         });
     </script>
 </body>
